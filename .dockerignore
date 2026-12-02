@@ -1,0 +1,9 @@
+.env
+.git
+.vscode
+build
+out
+docs
+*.bat
+*.ps1
+*.log

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 210" width="180" height="210" fill="none">
+  <ellipse cx="90" cy="188" rx="46" ry="9" fill="#FCE2E9"/>
+  <!-- Cloud-white floppy-eared bunny (Cinnamoroll-inspired pastel vibe) -->
+  <!-- Long fluffy drooping ears -->
+  <path d="M52 84 C20 82 10 108 22 128 C32 142 52 132 58 112 Z" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M128 84 C160 82 170 108 158 128 C148 142 128 132 122 112 Z" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Cute head -->
+  <ellipse cx="90" cy="96" rx="44" ry="34" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.5"/>
+  <!-- Tiny pastel ribbon on top -->
+  <ellipse cx="81" cy="60" rx="9" ry="6" transform="rotate(-15 81 60)" fill="#FFD6E0" stroke="#3D2E32" stroke-width="2"/>
+  <ellipse cx="99" cy="60" rx="9" ry="6" transform="rotate(15 99 60)" fill="#FFD6E0" stroke="#3D2E32" stroke-width="2"/>
+  <circle cx="90" cy="61" r="4" fill="#FFB7C5" stroke="#3D2E32" stroke-width="2"/>
+  <!-- Sky-blue eyes, pink cheeks & happy cat-like smile -->
+  <ellipse cx="70" cy="96" rx="4" ry="5" fill="#77B5D9"/>
+  <ellipse cx="110" cy="96" rx="4" ry="5" fill="#77B5D9"/>
+  <circle cx="69" cy="94" r="1.4" fill="#FFFFFF"/>
+  <circle cx="109" cy="94" r="1.4" fill="#FFFFFF"/>
+  <ellipse cx="60" cy="105" rx="7.5" ry="4" fill="#FFD6E0"/>
+  <ellipse cx="120" cy="105" rx="7.5" ry="4" fill="#FFD6E0"/>
+  <path d="M84 103 Q87 107 90 103 Q93 107 96 103" stroke="#3D2E32" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Chubby cloud body -->
+  <path d="M68 128 C58 148 60 176 74 182 L106 182 C120 176 122 148 112 128 Z" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.5"/>
+  <!-- Pastel pink bib -->
+  <path d="M74 130 C74 148 106 148 106 130 Z" fill="#FFE4EC" stroke="#3D2E32" stroke-width="2"/>
+  <circle cx="90" cy="140" r="2.6" fill="#FFB7C5"/>
+  <!-- Paws -->
+  <ellipse cx="64" cy="152" rx="10" ry="7" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.3"/>
+  <ellipse cx="116" cy="152" rx="10" ry="7" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.3"/>
+  <!-- Floating pastel star -->
+  <path d="M148 56 C149 62 151 64 157 65 C151 66 149 68 148 74 C147 68 145 66 139 65 C145 64 147 62 148 56 Z" fill="#FFD6E0"/>
+</svg>

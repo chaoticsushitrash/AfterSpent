@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AfterSpent — CS 213 SA 3 Complete Submission Report</title>
+  <style>
+    @page { size: A4; margin: 16mm 14mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #0f172a;
+      line-height: 1.5;
+      font-size: 10.5pt;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 28px;
+      background: #fff;
+    }
+    .print-bar {
+      background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 8px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;
+    }
+    .print-bar button {
+      background: #10b981; color: #fff; border: none; padding: 8px 16px;
+      border-radius: 6px; font-weight: 700; cursor: pointer;
+    }
+    @media print {
+      body { padding: 0; max-width: none; }
+      .print-bar { display: none; }
+      .page-break { page-break-before: always; }
+      table, figure { page-break-inside: avoid; }
+    }
+    .cover {
+      border: 2px solid #0f172a; border-radius: 10px; padding: 28px 30px; margin-bottom: 26px;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+    }
+    .cover-kicker { color: #059669; font-weight: 700; font-size: 11pt; text-transform: uppercase; letter-spacing: 0.6px; }
+    .cover h1 { margin: 6px 0 6px; font-size: 24pt; color: #0f172a; }
+    .cover-sub { font-size: 12pt; color: #475569; margin: 0 0 18px; }
+    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; font-size: 10pt; border-top: 1px solid #cbd5e1; padding-top: 14px; }
+    h2 { font-size: 14.5pt; color: #0f172a; border-bottom: 2px solid #059669; padding-bottom: 4px; margin: 24px 0 12px; }
+    h3 { font-size: 11.5pt; color: #065f46; margin: 16px 0 6px; }
+    p { margin: 6px 0 10px; }
+    ul, ol { margin: 6px 0 12px; padding-left: 22px; }
+    li { margin-bottom: 4px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 9pt; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+    code { background: #f1f5f9; padding: 1px 4px; border-radius: 3px; font-size: 8.6pt; font-family: Consolas, monospace; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 7px; font-size: 8.3pt; overflow-x: auto; line-height: 1.45; }
+    .callout { background: #ecfdf5; border-left: 4px solid #059669; padding: 10px 14px; margin: 12px 0; border-radius: 4px; font-size: 9.8pt; }
+    .pass { color: #047857; font-weight: 700; }
+    .deny { color: #b91c1c; font-weight: 700; }
+    figure { margin: 14px 0 20px; text-align: center; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; background: #fff; }
+    figure img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+    figcaption { font-size: 9.5pt; color: #475569; margin-top: 8px; font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <div><strong>AfterSpent — Complete CS 213 SA 3 Submission Bundle</strong> (9 Tables · 12 Indexes · All 4 Crow's Foot / Architecture SVGs embedded)</div>
+    <button onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="cover">
+    <div class="cover-kicker">CS 213 – Database Management System · SA 3 – Database Application Project</div>
+    <h1>AfterSpent</h1>
+    <p class="cover-sub">Personal &amp; Shared Finance, Wallet, and Budget Management System (PHP Currency)</p>
+    <div class="meta-grid">
+      <div><strong>Application Version:</strong> v1.0.0</div>
+      <div><strong>Database Engine:</strong> PostgreSQL 17.12 (9 Tables · 12 Indexes · 2 Triggers · 3 Views)</div>
+      <div><strong>Application Stack:</strong> Java 25 LTS + HTML/CSS/JS Browser Client</div>
+      <div><strong>Notation Used:</strong> Crow's Foot ERDs (Conceptual, Logical, Physical)</div>
+      <div><strong>Test Verification:</strong> 18 / 18 Active Test Cases PASSED (Run #4, 2026-12-02)</div>
+      <div><strong>Faculty Scope Note:</strong> Advanced DB feature (ADV-01 / TC-11) excluded per faculty instruction</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <h2>1. Problem Definition, Scope, Requirements &amp; Business Rules</h2>
+
+  <h3>1.1 Problem Description &amp; Intended Users</h3>
+  <p>Students and households track Philippine Peso (₱) funds across multiple wallets—physical cash, e-wallets (GCash/Maya), bank accounts, and commute coin pouches—often while sharing daily expenses with family members or roommates. Manual note apps and spreadsheets lack atomic balance updates, role-based access restrictions, member spending privacy, draft-versus-posted controls, and low-balance or budget-overrun alerts.</p>
+  <ul>
+    <li><strong>Account Owner (<code>OWNER</code>):</strong> Configures wallets, thresholds, spending categories, monthly budget caps, and user accounts; approves/rejects member wallet creation requests; posts top-ups and expenses; views all household spendings, financial reports, and security audit logs.</li>
+    <li><strong>Shared Member (<code>MEMBER</code>):</strong> Views active wallets/categories, submits wallet creation requests for Owner approval, and creates, edits, searches, or posts their <strong>own</strong> itemized expense vouchers (private from other users' entries), while denied admin settings, financial reports, user management, and audit logs.</li>
+  </ul>
+
+  <h3>1.2 Scope &amp; End-to-End Workflow</h3>
+  <p><strong>In Scope:</strong> Full expense lifecycle (master wallet/category management &amp; member wallet approval workflow → draft or posted multi-item expense vouchers → atomic wallet balance deduction with row-level concurrency locking → append-only audit trail → Detailed, Summary, and Exception reports) plus atomic wallet top-ups, Netflix-style saved profile accounts, PBKDF2-SHA256 authentication, server-side RBAC with member spending privacy, and least-privilege PostgreSQL role isolation.</p>
+  <p><strong>Out of Scope:</strong> Live external bank/GCash API integrations, multi-currency FX conversion, and distributed database/data warehousing features (omitted per faculty instruction).</p>
+
+  <h3>1.3 Testable Requirements (Core vs. Enhancements)</h3>
+  <table>
+    <thead><tr><th>Req ID</th><th>Category</th><th>Testable Requirement Statement</th></tr></thead>
+    <tbody>
+      <tr><td><strong>FR-01</strong></td><td>Core</td><td>Allow an authorized <code>OWNER</code> to create, view, search, update, and deactivate wallets and categories with PostgreSQL persistence.</td></tr>
+      <tr><td><strong>FR-02</strong></td><td>Core</td><td>Enforce entity and domain integrity via PK, FK, <code>UNIQUE</code> codes (<code>wallet_code</code>, <code>category_code</code>, <code>voucher_no</code>, <code>username</code>), and <code>CHECK</code> constraints.</td></tr>
+      <tr><td><strong>FR-03</strong></td><td>Core</td><td>Allow authenticated users to create multi-item expense vouchers as <code>DRAFT</code>, edit or delete drafts, post vouchers atomically, and search vouchers.</td></tr>
+      <tr><td><strong>FR-04</strong></td><td>Enhancement</td><td>Allow an <code>OWNER</code> to post atomic wallet top-ups (allowance/income deposits) updating <code>wallet_topups</code>, <code>wallets.balance</code>, and <code>audit_logs</code> together.</td></tr>
+      <tr><td><strong>FR-05</strong></td><td>Enhancement</td><td>Provide Netflix-style saved login profiles (<code>accounts</code> table) with character selection/custom sticker upload, account deactivation/deletion, an interactive Day/Month/Year spending calendar, and a global keyword/filter search that pinpoints exact spending dates.</td></tr>
+      <tr><td><strong>FR-06</strong></td><td>Enhancement</td><td>Allow a <code>MEMBER</code> to submit new wallet creation requests (<code>wallet_requests</code> table), and allow only an <code>OWNER</code> to approve (atomically provisioning the wallet) or reject pending requests.</td></tr>
+      <tr><td><strong>FR-07</strong></td><td>Enhancement</td><td>Support deadlock-safe atomic wallet-to-wallet transfers (<code>ORDER BY wallet_id ASC FOR UPDATE</code>), PostgreSQL <code>POSTED</code> immutability triggers, read-only SQL reporting views, visual category budget progress bars, and CSV report downloads.</td></tr>
+      <tr><td><strong>SEC-01</strong></td><td>Core</td><td>Authenticate users via salted PBKDF2-SHA256 hashes (120,000 iterations), issue <code>HttpOnly</code> session cookies, deny invalid passwords/deleted accounts, and invalidate sessions on logout.</td></tr>
+      <tr><td><strong>SEC-02</strong></td><td>Core</td><td>Enforce the Role–Permission Matrix and member spending privacy on the Java application server (HTTP <code>403 Forbidden</code> to <code>MEMBER</code> on restricted endpoints, wallet approvals, reports, or other users' vouchers even if menus are hidden).</td></tr>
+      <tr><td><strong>SEC-03</strong></td><td>Enhancement</td><td>Record sensitive events in an append-only <code>audit_logs</code> table where least-privilege role <code>afterspent_app</code> holds only <code>SELECT, INSERT</code>.</td></tr>
+      <tr><td><strong>TRX-01</strong></td><td>Core</td><td>Posting a voucher saves the header, inserts all line items, deducts wallet balance, and logs an audit entry in one atomic ACID transaction.</td></tr>
+      <tr><td><strong>TRX-02</strong></td><td>Core</td><td>Any mid-transaction failure executes <code>ROLLBACK</code>, leaving zero orphan header/item rows and an unchanged wallet balance.</td></tr>
+      <tr><td><strong>TRX-03</strong></td><td>Core</td><td>Concurrent spending against the same wallet locks the row via <code>SELECT ... FOR UPDATE</code> so only valid updates commit and balance never goes negative.</td></tr>
+      <tr><td><strong>RPT-01</strong></td><td>Core</td><td>Generate an <code>OWNER</code>-only Detailed Expense Report filtered by date range, wallet, and category (posted items only, with Logged By attribution).</td></tr>
+      <tr><td><strong>RPT-02</strong></td><td>Core</td><td>Generate an <code>OWNER</code>-only Summary Report with grouped totals by category and wallet, strictly excluding <code>DRAFT</code> vouchers.</td></tr>
+      <tr><td><strong>RPT-03</strong></td><td>Core</td><td>Generate an <code>OWNER</code>-only Exception Report flagging active wallets with <code>balance &le; low_balance_threshold</code> and over-budget categories.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.4 Business Rules</h3>
+  <ol>
+    <li>Only <code>OWNER</code> may create/edit/deactivate wallets, categories, or user accounts, approve/reject wallet requests, post wallet top-ups, view all household spendings, view financial reports, or view audit logs. <code>MEMBER</code> may view/manage only their own (<code>created_by</code>) spendings and submit wallet creation requests.</li>
+    <li>All financial values must be non-negative (<code>balance &ge; 0</code>, <code>threshold &ge; 0</code>, <code>monthly_budget &ge; 0</code>); line item <code>quantity &gt; 0</code>, <code>unit_price &gt; 0</code>, and top-up <code>amount &gt; 0</code>.</li>
+    <li>A voucher cannot post if the target wallet is inactive, any line category is inactive, or locked <code>balance &lt; total_amount</code>.</li>
+    <li>Once <code>POSTED</code>, a voucher cannot be edited or deleted; only <code>DRAFT</code> vouchers are editable/deletable.</li>
+    <li>Master records (<code>users</code>, <code>wallets</code>, <code>categories</code>) are deactivated (<code>is_active = FALSE</code>) rather than hard-deleted; an <code>OWNER</code> cannot deactivate or delete their own active session account.</li>
+  </ol>
+
+  <!-- SECTION 2 -->
+  <div class="page-break"></div>
+  <h2>2. System Architecture, Security Matrix &amp; Crow's Foot Database Design</h2>
+
+  <h3>2.1 Three-Tier Client–Server Architecture</h3>
+  <figure>
+    <img src="diagrams/01_architecture.svg" alt="AfterSpent Client-Server Architecture">
+    <figcaption>Figure 1: Three-tier Client–Server architecture separating the browser UI, Java 25 service/security layer, and PostgreSQL 17 database server (9 tables, 12 indexes).</figcaption>
+  </figure>
+
+  <p><strong>Main Workflow Walkthrough (Posting an Itemized Expense Voucher):</strong> (1) Browser submits <code>POST /api/vouchers</code> JSON with the <code>HttpOnly</code> session cookie. (2) <code>ApiServer</code> delegates session validation and role checks to <code>AuthService</code>. (3) <code>FinanceService</code> starts a JDBC transaction (<code>setAutoCommit(false)</code>) and locks the target wallet with <code>SELECT ... FOR UPDATE</code>. (4) After checking active status and <code>balance &ge; total_amount</code>, parameterized <code>PreparedStatement</code> queries insert the voucher header, batch-insert all line items, deduct <code>wallets.balance</code>, and append an <code>audit_logs</code> row. (5) On success, <code>commit()</code> persists all changes and releases the lock; on any error, <code>rollback()</code> restores the exact prior state. (6) Server returns JSON (<code>201 Created</code> or error code) to update the UI.</p>
+
+  <h3>2.2 Role–Permission Matrix (Server-Enforced)</h3>
+  <table>
+    <thead><tr><th>Function / API Surface</th><th>OWNER (Admin)</th><th>MEMBER (Shared Contributor)</th></tr></thead>
+    <tbody>
+      <tr><td>View dashboard, active wallets &amp; categories</td><td class="pass">Allowed (all spendings)</td><td class="pass">Allowed (own spendings only)</td></tr>
+      <tr><td>Add, update, or deactivate wallets &amp; alert thresholds (<code>/api/wallets</code>)</td><td class="pass">Allowed</td><td class="deny">Denied (HTTP 403)</td></tr>
+      <tr><td>Submit wallet creation request (<code>POST /api/wallet-requests</code>)</td><td class="pass">Allowed</td><td class="pass">Allowed (own requests)</td></tr>
+      <tr><td>Approve or reject wallet requests (<code>/api/wallet-requests/{id}/approve|reject</code>)</td><td class="pass">Allowed (all requests)</td><td class="deny">Denied (HTTP 403)</td></tr>
+      <tr><td>Record atomic wallet top-ups or transfers (<code>/topup</code>, <code>/transfer</code>)</td><td class="pass">Allowed</td><td class="deny">Denied (HTTP 403)</td></tr>
+      <tr><td>Add, update, or deactivate spending categories &amp; budgets</td><td class="pass">Allowed</td><td class="deny">Denied (HTTP 403)</td></tr>
+      <tr><td>Create, edit/delete drafts, search &amp; post expense vouchers</td><td class="pass">Allowed (all users)</td><td class="pass">Allowed (own vouchers only; 403 on others)</td></tr>
+      <tr><td>Generate Detailed, Summary, &amp; Exception reports (<code>/api/reports/*</code>)</td><td class="pass">Allowed</td><td class="deny">Denied (HTTP 403)</td></tr>
+      <tr><td>View, create, update, deactivate/delete user accounts (<code>/api/users</code>)</td><td class="pass">Allowed</td><td class="deny">Denied (HTTP 403)</td></tr>
+      <tr><td>View append-only security audit log (<code>/api/audit-logs</code>)</td><td class="pass">Allowed</td><td class="deny">Denied (HTTP 403)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+  <h3>2.3 Level 1 — Conceptual ERD (Crow's Foot Notation · 8 Business Entities)</h3>
+  <figure>
+    <img src="diagrams/02_conceptual_erd_crowsfoot.svg" alt="Conceptual ERD Crow's Foot">
+    <figcaption>Figure 2: Conceptual ERD showing all 8 business entities (including ACCOUNT and WALLET_REQUEST) and Crow's Foot multiplicities.</figcaption>
+  </figure>
+
+  <h3>2.4 Level 2 — Logical ERD (Crow's Foot Notation, Normalized to 3NF · 9 Relations)</h3>
+  <figure>
+    <img src="diagrams/03_logical_erd_crowsfoot.svg" alt="Logical ERD Crow's Foot">
+    <figcaption>Figure 3: Logical ERD resolving the M:N relationship via associative entity VOUCHER_ITEM across all 9 normalized 3NF relations.</figcaption>
+  </figure>
+
+  <div class="callout">
+    <strong>3NF Normalization Proof &amp; Documented Exception:</strong>
+    <strong>1NF:</strong> All columns are atomic; multiple receipt lines are separated into <code>voucher_items</code>.
+    <strong>2NF:</strong> Every table uses a single-column surrogate primary key (<code>user_id</code>, <code>account_id</code>, <code>wallet_id</code>, <code>category_id</code>, <code>voucher_id</code>, <code>item_id</code>, <code>topup_id</code>, <code>audit_id</code>, <code>request_id</code>), eliminating partial dependencies.
+    <strong>3NF:</strong> All non-key columns depend strictly on their table's PK (profile/avatar state lives in <code>accounts</code>, pending member wallet proposals in <code>wallet_requests</code>, wallet metadata in <code>wallets</code>, category budgets in <code>categories</code>, and credentials/roles in <code>users</code>); derived <code>line_total</code> is intentionally omitted from <code>voucher_items</code>.
+    <strong>Deliberate Exception:</strong> <code>expense_vouchers.total_amount</code> is a controlled denormalization computed strictly inside the ACID transaction and frozen on <code>POSTED</code> vouchers to guarantee fast ledger display and immutable financial snapshots.
+  </div>
+
+  <div class="page-break"></div>
+  <h3>2.5 Level 3 — Physical ERD (Crow's Foot Notation · PostgreSQL 17 · 9 Tables)</h3>
+  <figure>
+    <img src="diagrams/04_physical_erd_crowsfoot.svg" alt="Physical ERD Crow's Foot PostgreSQL 17">
+    <figcaption>Figure 4: Physical ERD implemented in PostgreSQL 17.12 (9 tables, 12 indexes) matching sql/02_schema.sql and sql/03_grants.sql 1-to-1.</figcaption>
+  </figure>
+
+  <h3>2.6 Data Dictionary &amp; Key Design Choices</h3>
+  <table>
+    <thead><tr><th>Table</th><th>Column</th><th>PostgreSQL Type</th><th>Keys / Constraints</th><th>Meaning / Valid Values</th></tr></thead>
+    <tbody>
+      <tr><td><code>users</code></td><td><code>user_id</code></td><td><code>SERIAL</code></td><td><code>PK</code></td><td>Unique user identifier</td></tr>
+      <tr><td><code>users</code></td><td><code>username</code></td><td><code>VARCHAR(50)</code></td><td><code>NN, UNIQUE</code></td><td>Lowercase login username</td></tr>
+      <tr><td><code>users</code></td><td><code>full_name</code></td><td><code>VARCHAR(100)</code></td><td><code>NN</code></td><td>User display name</td></tr>
+      <tr><td><code>users</code></td><td><code>password_hash</code></td><td><code>VARCHAR(255)</code></td><td><code>NN</code></td><td>PBKDF2-SHA256 salted digest (120k iter)</td></tr>
+      <tr><td><code>users</code></td><td><code>role</code></td><td><code>VARCHAR(20)</code></td><td><code>NN, CHECK</code></td><td><code>'OWNER'</code> or <code>'MEMBER'</code></td></tr>
+      <tr><td><code>users</code></td><td><code>is_active</code></td><td><code>BOOLEAN</code></td><td><code>NN, DEF TRUE</code></td><td>Account enabled/deactivated flag</td></tr>
+      <tr><td><code>accounts</code></td><td><code>account_id / user_id</code></td><td><code>SERIAL / INTEGER</code></td><td><code>PK / NN, UNIQUE, FK→users</code></td><td>1:1 login profile card linked to user</td></tr>
+      <tr><td><code>accounts</code></td><td><code>display_name / avatar_key</code></td><td><code>VARCHAR(100)/(30)</code></td><td><code>NN / DEF 'nerd', CHK(nerd..custom)</code></td><td>Profile display name &amp; character theme avatar</td></tr>
+      <tr><td><code>accounts</code></td><td><code>custom_avatar_path / show_on_login</code></td><td><code>VARCHAR(255) NULL / BOOLEAN</code></td><td><code>NULL / DEF TRUE</code></td><td>Uploaded sticker path &amp; saved-login toggle</td></tr>
+      <tr><td><code>accounts</code></td><td><code>account_status</code></td><td><code>VARCHAR(20)</code></td><td><code>NN, CHK(ACTIVE,DEACTIVATED,DELETED)</code></td><td>Lifecycle state managed by admin or user</td></tr>
+      <tr><td><code>wallets</code></td><td><code>wallet_id</code></td><td><code>SERIAL</code></td><td><code>PK</code></td><td>Unique wallet identifier</td></tr>
+      <tr><td><code>wallets</code></td><td><code>wallet_code</code></td><td><code>VARCHAR(20)</code></td><td><code>NN, UNIQUE</code></td><td>Unique short code (e.g., <code>WAL-GCASH</code>)</td></tr>
+      <tr><td><code>wallets</code></td><td><code>wallet_name</code></td><td><code>VARCHAR(100)</code></td><td><code>NN</code></td><td>Descriptive wallet name</td></tr>
+      <tr><td><code>wallets</code></td><td><code>wallet_type</code></td><td><code>VARCHAR(30)</code></td><td><code>NN, CHECK</code></td><td><code>'CASH','E_WALLET','BANK','SAVINGS'</code></td></tr>
+      <tr><td><code>wallets</code></td><td><code>balance</code></td><td><code>NUMERIC(12,2)</code></td><td><code>NN, DEF 0, CHK(&ge;0)</code></td><td>Current PHP balance (exact decimal)</td></tr>
+      <tr><td><code>wallets</code></td><td><code>low_balance_threshold</code></td><td><code>NUMERIC(12,2)</code></td><td><code>NN, DEF 500, CHK(&ge;0)</code></td><td>Low-balance exception alert cutoff (₱)</td></tr>
+      <tr><td><code>wallets</code></td><td><code>is_active / created_by</code></td><td><code>BOOLEAN / INT</code></td><td><code>NN / FK→users</code></td><td>Soft deactivation &amp; creator reference</td></tr>
+      <tr><td><code>categories</code></td><td><code>category_id</code></td><td><code>SERIAL</code></td><td><code>PK</code></td><td>Unique category identifier</td></tr>
+      <tr><td><code>categories</code></td><td><code>category_code / name</code></td><td><code>VARCHAR(20)/(80)</code></td><td><code>NN, UNIQUE</code></td><td>Unique spending category code &amp; name</td></tr>
+      <tr><td><code>categories</code></td><td><code>monthly_budget</code></td><td><code>NUMERIC(12,2)</code></td><td><code>NN, DEF 0, CHK(&ge;0)</code></td><td>Monthly spending limit in PHP</td></tr>
+      <tr><td><code>expense_vouchers</code></td><td><code>voucher_id / voucher_no</code></td><td><code>SERIAL / VARCHAR(30)</code></td><td><code>PK / NN, UNIQUE</code></td><td>Voucher surrogate key &amp; unique reference</td></tr>
+      <tr><td><code>expense_vouchers</code></td><td><code>wallet_id / created_by</code></td><td><code>INTEGER</code></td><td><code>NN, FK (RESTRICT)</code></td><td>Funded wallet &amp; recording user</td></tr>
+      <tr><td><code>expense_vouchers</code></td><td><code>merchant_name / expense_date</code></td><td><code>VARCHAR(120) / DATE</code></td><td><code>NN / NN, IDX</code></td><td>Payee &amp; transaction date for report filters</td></tr>
+      <tr><td><code>expense_vouchers</code></td><td><code>status / total_amount</code></td><td><code>VARCHAR(15) / NUMERIC(12,2)</code></td><td><code>CHK(DRAFT,POSTED) / CHK(&ge;0)</code></td><td>Lifecycle status &amp; computed PHP total</td></tr>
+      <tr><td><code>expense_vouchers</code></td><td><code>notes / posted_at</code></td><td><code>TEXT / TIMESTAMP</code></td><td><code>NULL</code></td><td>Optional memo &amp; posting timestamp</td></tr>
+      <tr><td><code>voucher_items</code></td><td><code>item_id</code></td><td><code>SERIAL</code></td><td><code>PK</code></td><td>Unique line-item identifier</td></tr>
+      <tr><td><code>voucher_items</code></td><td><code>voucher_id / category_id</code></td><td><code>INTEGER</code></td><td><code>FK CASCADE / FK RESTRICT</code></td><td>Links voucher header to spending category</td></tr>
+      <tr><td><code>voucher_items</code></td><td><code>item_description / quantity / unit_price</code></td><td><code>VARCHAR(150) / INT / NUMERIC(12,2)</code></td><td><code>NN, CHK(&gt;0)</code></td><td>Itemized purchase details</td></tr>
+      <tr><td><code>wallet_topups</code></td><td><code>topup_id / wallet_id / created_by / source_name / amount / topup_date</code></td><td><code>SERIAL / INT / INT / VARCHAR(120) / NUMERIC(12,2) / DATE</code></td><td><code>PK, FK, CHK(&gt;0)</code></td><td>Income/allowance deposits credited to wallets</td></tr>
+      <tr><td><code>wallet_requests</code></td><td><code>request_id / requested_by / wallet_code / wallet_name / wallet_type / initial_balance / reason / status / reviewed_by / created_wallet_id</code></td><td><code>SERIAL / INT / VARCHAR(20) / VARCHAR(100) / VARCHAR(30) / NUMERIC(12,2) / TEXT / VARCHAR(20) / INT NULL / INT NULL</code></td><td><code>PK, FK, CHK(PENDING,APPROVED,REJECTED), IDX</code></td><td>Member wallet creation requests pending Owner approval</td></tr>
+      <tr><td><code>audit_logs</code></td><td><code>audit_id / user_id / action_type / entity_name / entity_id / details / created_at</code></td><td><code>SERIAL / INT / VARCHAR(50) / VARCHAR(50) / INT NULL / TEXT / TIMESTAMP</code></td><td><code>PK, FK, IDX(DESC)</code></td><td>Append-only security &amp; activity trail</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Design Choices:</strong> (1) <code>NUMERIC(12,2)</code> + Java <code>BigDecimal</code> avoids floating-point centavo rounding errors. (2) Composite index <code>idx_vouchers_status_date(status, expense_date)</code> accelerates all posted date-range reports. (3) <code>SELECT ... FOR UPDATE</code> (including ascending <code>wallet_id</code> order for wallet transfers) prevents concurrent double-spending and deadlocks alongside <code>CHECK (balance &ge; 0)</code>. (4) Least-privilege DB account <code>afterspent_app</code> has only <code>SELECT, INSERT</code> on <code>audit_logs</code> and zero DDL privileges. (5) Two PL/pgSQL immutability triggers block direct SQL mutations on <code>POSTED</code> vouchers/items (<code>SQLSTATE P0001</code>), complemented by three read-only SQL reporting views (<code>v_category_budget_status</code>, <code>v_low_balance_wallets</code>, <code>v_posted_expense_details</code>). (6) Externalized <code>.env</code> keeps DB credentials out of source files.</p>
+
+  <!-- SECTION 3: TEST PLAN & EXECUTED REPORT -->
+  <div class="page-break"></div>
+  <h2>3. Test Plan &amp; Executed Verification Report</h2>
+
+  <p><strong>Environment:</strong> AfterSpent v1.0.0 · OpenJDK Temurin 25.0.4.1 LTS · PostgreSQL 17.12 (<code>afterspent_app</code>, 9 tables, 12 indexes, 2 triggers, 3 views) · 100% synthetic test data (<code>sql/04_seed_data.sql</code>) · Solo Developer. Reset baseline via <code>.\reset-db.ps1</code> prior to each run. Latest full regression Run #4 executed on <strong>2026-12-02</strong> — <strong>18 / 18 PASSED</strong>.</p>
+
+  <table>
+    <thead>
+      <tr><th>Test ID</th><th>Req ID</th><th>What Was Verified</th><th>Expected Result</th><th>Actual Executed Result (Run #3)</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>TC-01</strong></td><td>FR-01</td><td>Core workflow (Create, Search, Update, Deactivate wallet)</td><td>Stored once, updated name persists, excluded when inactive unless requested.</td><td><code>Create=201, Update=200, Deactivate=200, HiddenWhenActiveOnly=true, VisibleWithIncludeInactive=true, DBCount=1</code></td><td class="pass">PASS</td></tr>
+      <tr><td><strong>TC-02</strong></td><td>FR-02</td><td>Data integrity (<code>UNIQUE wallet_code</code>)</td><td>Duplicate rejected (<code>409</code>); original unchanged (<code>COUNT=1</code>).</td><td><code>DuplicateStatus=409, DBCount=1</code> ("Wallet code 'WAL-TC01' already exists.")</td><td class="pass">PASS</td></tr>
+      <tr><td><strong>TC-03</strong></td><td>SEC-01</td><td>Authentication &amp; logout</td><td>Wrong password <code>401</code>; valid login <code>200</code>; post-logout protected route <code>401</code>.</td><td><code>WrongPwd=401, ValidLogin=200, AuthGet=200, Logout=200, PostLogoutGet=401</code></td><td class="pass">PASS</td></tr>
+      <tr><td><strong>TC-04</strong></td><td>SEC-02</td><td>Server-side RBAC (<code>TC-SEC-01</code>)</td><td><code>MEMBER</code> denied <code>403</code> on users &amp; reports (0 hacker rows); <code>OWNER</code> succeeds (1 row).</td><td><code>MemberUsers=403, MemberCreate=403, MemberReport=403, OwnerUsers=200, OwnerCreate=201, HackerInDB=0, LegitInDB=1</code></td><td class="pass">PASS</td></tr>
+      <tr><td><strong>TC-05</strong></td><td>TRX-01</td><td>Successful ACID transaction (₱500 → −₱200)</td><td><code>201</code>; header &amp; item saved; <code>WAL-TRX</code> balance becomes <code>₱300.00</code>.</td><td><code>Status=201, WalletBalance=PHP 300.00, HeaderRows=1, ItemRows=1</code></td><td class="pass">PASS</td></tr>
+      <tr><td><strong>TC-06</strong></td><td>TRX-02</td><td>Controlled transaction rollback</td><td>Mid-flight error after inserts triggers <code>ROLLBACK</code>; 0 persisted rows; balance stays <code>₱300.00</code>.</td><td><code>Status=500, WalletBalance=PHP 300.00, PersistedHeaders=0, PersistedItems=0</code></td><td class="pass">PASS</td></tr>
+      <tr><td><strong>TC-07</strong></td><td>TRX-03</td><td>Concurrent transactions (<code>SELECT FOR UPDATE</code>)</td><td>Two parallel ₱400 requests on ₱500 wallet: 1 commits (<code>201</code>), 1 rejected (<code>409</code>), balance <code>₱100.00</code>.</td><td><code>Session1=201, Session2=409, CommittedVouchers=1, FinalDBBalance=PHP 100.00</code></td><td class="pass">PASS</td></tr>
+      <tr><td><strong>TC-08</strong></td><td>RPT-01</td><td>Detailed report &amp; date filter (Nov 1–12)</td><td>Includes Nov 5 &amp; Nov 10 only (4 items); total <code>₱925.00</code>.</td><td><code>Status=200, RecordCount=4, GrandTotal=PHP 925.00</code></td><td class="pass">PASS</td></tr>
+      <tr><td><strong>TC-09</strong></td><td>RPT-02</td><td>Summary report totals (excludes <code>DRAFT</code>)</td><td>Nov 1–23 posted total = <code>₱1,935.00</code>; 1 draft (<code>₱950.00</code>) excluded.</td><td>Run #1 FAIL (<code>DEF-01</code>: ₱3,485.00). Retest Run #2 &amp; #3: <code>TotalPosted=PHP 1935.00, ExcludedDrafts=1</code></td><td class="pass">PASS (Retest)</td></tr>
+      <tr><td><strong>TC-10</strong></td><td>RPT-03</td><td>Exception report (400/500/600 vs 500 threshold)</td><td>Flags 400 &amp; 500, excludes 600, flags over-budget <code>CAT-LEISURE</code>.</td><td><code>Flags400=true, Flags500=true, Excludes600=true, FlagsOverBudgetLeisure=true</code></td><td class="pass">PASS</td></tr>
+      <tr><td><strong>TC-12</strong></td><td>SEC-03</td><td>Audit trail verification</td><td>Records user, role, action, timestamp, entity for sensitive actions.</td><td><code>Status=200, HasPostExpense=true, HasAccessDenied=true, HasCreateUser=true</code></td><td class="pass">PASS</td></tr>
+      <tr><td><strong>TC-13</strong></td><td>SEC-03</td><td>DB least-privilege check <em>(Enhancement)</em></td><td>PostgreSQL denies <code>DELETE</code>/<code>DROP</code> on <code>audit_logs</code> for <code>afterspent_app</code> (<code>42501</code>).</td><td><code>DeleteAuditSQLState=42501, DropTableSQLState=42501</code></td><td class="pass">PASS</td></tr>
+      <tr><td><strong>TC-14</strong></td><td>FR-03/04</td><td>Draft edit/delete &amp; atomic top-up <em>(Enhancement)</em></td><td>Draft updates/deletes; <code>MEMBER</code> top-up <code>403</code>; <code>OWNER</code> top-up adds <code>+₱250.00</code>.</td><td><code>DraftEdit=200, DraftDelete=200, MemberTopup=403, OwnerTopup=200, BalanceDelta=+PHP 250.00</code></td><td class="pass">PASS</td></tr>
+      <tr><td><strong>TC-15</strong></td><td>FR-05/SEC-02</td><td>Accounts profiles, character theme, deletion &amp; global search <em>(Enhancement)</em></td><td>Profiles load; character saves; search finds date; deleted account blocked (<code>401</code>).</td><td><code>Profiles=200, UpdateChar=200, SearchDateFound=true, DeleteAcc=200, DeletedInDB=1, DeletedLogin=401</code></td><td class="pass">PASS</td></tr>
+      <tr><td><strong>TC-16</strong></td><td>FR-06/SEC-02</td><td>Member wallet request &amp; Owner-only approval <em>(Enhancement)</em></td><td>Member submits request (<code>201</code>); member approve denied (<code>403</code>); owner approves &amp; creates wallet.</td><td><code>ReqCreate=201, MemberApprove=403, OwnerApprove=200, WalletCreatedInDB=1</code></td><td class="pass">PASS</td></tr>
+      <tr><td><strong>TC-17</strong></td><td>SEC-02</td><td>Member spending privacy <em>(Enhancement)</em></td><td><code>MEMBER</code> sees only own spendings &amp; gets <code>403</code> on Owner's draft; <code>OWNER</code> sees all.</td><td><code>MemberHiddenOwnerVoucher=true, OwnerSeesIt=true, MemberCalExcludes=true, MemberSearchExcludes=true, MemberDeleteOwnerDraft=403</code></td><td class="pass">PASS</td></tr>
+      <tr><td><strong>TC-18</strong></td><td>FR-02/RPT-02</td><td>PostgreSQL immutability trigger &amp; SQL views <em>(Enhancement)</em></td><td>Triggers block direct SQL <code>UPDATE</code>/<code>DELETE</code> on <code>POSTED</code> vouchers/items (<code>P0001</code>); 3 SQL views return live data.</td><td><code>UpdPosted=P0001, DelPosted=P0001, DelItem=P0001, ViewBudgetRows=5, ViewLowBalRows=3, ViewDetailRows=9</code></td><td class="pass">PASS</td></tr>
+      <tr><td><strong>TC-19</strong></td><td>TRX-03/SEC-02</td><td>Deadlock-safe wallet-to-wallet transfer <em>(Enhancement)</em></td><td><code>MEMBER</code> <code>403</code>; same-wallet <code>400</code>; overdraft <code>409</code>; <code>OWNER</code> atomically shifts <code>±₱300.00</code> &amp; logs <code>WALLET_TRANSFER</code>.</td><td><code>MemberDenied=403, SameWallet=400, Overdraft=409, OwnerTransfer=200, DestDelta=+PHP 300.00, SrcDelta=-PHP 300.00, AuditLogged=1</code></td><td class="pass">PASS</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.1 Resulting PostgreSQL Database State Evidence (Run #3 — 2026-12-02)</h3>
+  <pre>-- 1. Wallet balances after TC-05 (-200), TC-06 (150 rolled back), TC-07 (2x concurrent 400 on 500), and TC-16 (approved request):
+ wallet_code | balance
+-------------+---------
+ WAL-CONC    |  100.00
+ WAL-TC16    |  200.00
+ WAL-TRX     |  300.00
+(3 rows)
+
+-- 2. Wallet approval request state (TC-16):
+ request_id | wallet_code |  status  | created_wallet_id
+------------+-------------+----------+-------------------
+          1 | WAL-TC16    | APPROVED |                12
+(1 row)
+
+-- 3. Sample append-only audit_logs entries captured from live Run #3 execution:
+ audit_id |     username     |      action_type       |   entity_name    | details_preview
+----------+------------------+------------------------+------------------+------------------------------------------------------------------
+       36 | owner            | APPROVE_WALLET_REQUEST | wallet_requests  | Approved wallet WAL-TC16 (TC16 Request Wallet, PHP 200.00) reque
+       35 | member           | ACCESS_DENIED          | security         | Role MEMBER denied access to: approve wallet request
+       34 | member           | REQUEST_WALLET         | wallet_requests  | Requested new wallet WAL-TC16 (TC16 Request Wallet, PHP 200.00)
+       33 | test_member_tc04 | LOGIN_BLOCKED          | accounts         | Inactive/deleted account (DELETED) attempted login: test_member_
+       32 | owner            | DELETE_ACCOUNT         | accounts         | Owner deleted account 'test_member_tc04' (removed from login pro
+       31 | member           | UPDATE_PROFILE         | accounts         | Updated profile for 'member' (character=pizza, showOnLogin=true)
+       30 | owner            | WALLET_TOPUP           | wallet_topups    | Added PHP 250.00 to WAL-CASH from Allowance Bonus
+       29 | member           | ACCESS_DENIED          | security         | Role MEMBER denied access to: top up wallet</pre>
+
+  <h3>3.2 Defect &amp; Retest Record</h3>
+  <table>
+    <thead><tr><th>Defect ID</th><th>Test</th><th>Initial Failure (Run #1)</th><th>Root Cause &amp; Fix</th><th>Retest (Run #2 &amp; #3)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>DEF-01</strong></td>
+        <td><code>TC-09</code></td>
+        <td>Summary report returned <code>₱ 3,485.00</code> instead of <code>₱ 1,935.00</code>.</td>
+        <td>Chained <code>LEFT JOIN voucher_items</code> followed by <code>LEFT JOIN expense_vouchers</code> retained item rows belonging to <code>DRAFT</code> (<code>₱950</code>) and out-of-range vouchers (<code>₱600</code>). Fixed in <code>FinanceService.java</code> via CTE <code>WITH posted_lines AS (...)</code> inner-joining <code>voucher_items</code> and posted in-range <code>expense_vouchers</code> before left-joining from <code>categories</code>.</td>
+        <td class="pass">PASS (<code>₱ 1,935.00</code>, 1 draft excluded)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>3.3 Unresolved Limitations</h3>
+  <ul>
+    <li>Session tokens are stored in server memory (<code>ConcurrentHashMap</code>); restarting <code>ApiServer</code> requires re-authentication.</li>
+    <li>Classroom demo uses local HTTP on <code>127.0.0.1:8080</code>; production internet deployment would sit behind HTTPS/TLS.</li>
+    <li>Single currency (Philippine Peso, ₱) without foreign-exchange conversion.</li>
+  </ul>
+</body>
+</html>

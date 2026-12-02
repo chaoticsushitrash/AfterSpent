@@ -1,0 +1,293 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 950" width="1460" height="950" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="sh" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1460" height="950" fill="#f8fafc" rx="12"/>
+  <text x="730" y="32" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">AfterSpent — Physical ERD (Crow's Foot Notation · PostgreSQL 17 · 9 Tables)</text>
+  <text x="730" y="52" text-anchor="middle" font-size="12" fill="#64748b">Exact tables, columns, PostgreSQL data types/lengths, nullability, defaults, CHECK constraints, and 12 B-Tree indexes — matches sql/02_schema.sql 1-to-1</text>
+
+  <!-- 1. accounts (Top-Left: x=22, y=82, w=308, h=228) -->
+  <g filter="url(#sh)">
+    <rect x="22" y="82" width="308" height="228" rx="8" fill="#fff" stroke="#d96c88" stroke-width="1.8"/>
+    <rect x="22" y="82" width="308" height="28" rx="8" fill="#d96c88"/>
+    <rect x="22" y="100" width="308" height="10" fill="#d96c88"/>
+    <text x="176" y="101" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">«table» accounts</text>
+    <text x="32" y="128" font-size="10.5" font-weight="700" fill="#0f172a">PK account_id</text><text x="321" y="128" text-anchor="end" font-size="10" fill="#334155">SERIAL NN</text>
+    <line x1="22" y1="135" x2="330" y2="135" stroke="#e2e8f0"/>
+    <text x="32" y="151" font-size="10.5" font-weight="600" fill="#be5471">FK,UK user_id</text><text x="321" y="151" text-anchor="end" font-size="10" fill="#334155">INTEGER NN CASCADE</text>
+    <text x="32" y="168" font-size="10.5" fill="#1e293b">    display_name</text><text x="321" y="168" text-anchor="end" font-size="10" fill="#334155">VARCHAR(100) NN</text>
+    <text x="32" y="185" font-size="10.5" fill="#1e293b">    avatar_key</text><text x="321" y="185" text-anchor="end" font-size="10" fill="#334155">VARCHAR(30) NN DEF 'nerd'</text>
+    <text x="32" y="202" font-size="10.5" fill="#1e293b">    custom_avatar_path</text><text x="321" y="202" text-anchor="end" font-size="10" fill="#64748b">VARCHAR(255) NULL</text>
+    <text x="32" y="219" font-size="10.5" fill="#1e293b">    show_on_login</text><text x="321" y="219" text-anchor="end" font-size="10" fill="#334155">BOOLEAN NN DEF TRUE</text>
+    <text x="32" y="236" font-size="10.5" fill="#1e293b">    account_status</text><text x="321" y="236" text-anchor="end" font-size="10" fill="#334155">VARCHAR(20) NN CHK</text>
+    <text x="32" y="253" font-size="10.5" fill="#1e293b">    updated_at</text><text x="321" y="253" text-anchor="end" font-size="10" fill="#334155">TIMESTAMP NN DEF NOW</text>
+    <line x1="22" y1="262" x2="330" y2="262" stroke="#e2e8f0"/>
+    <text x="32" y="277" font-size="9" fill="#475569">CHK: avatar_key IN ('nerd','pizza','suncat','ghost','eepy','dum','custom')</text>
+    <text x="32" y="290" font-size="9" fill="#475569">CHK: account_status IN ('ACTIVE','DEACTIVATED','DELETED')</text>
+    <text x="32" y="303" font-size="9" fill="#475569">IDX: idx_accounts_status_login (account_status, show_on_login)</text>
+  </g>
+
+  <!-- 2. users (Mid-Left: x=22, y=362, w=308, h=202) -->
+  <g filter="url(#sh)">
+    <rect x="22" y="362" width="308" height="202" rx="8" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+    <rect x="22" y="362" width="308" height="28" rx="8" fill="#0f172a"/>
+    <rect x="22" y="380" width="308" height="10" fill="#0f172a"/>
+    <text x="176" y="381" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">«table» users</text>
+    <text x="32" y="408" font-size="10.5" font-weight="700" fill="#0f172a">PK user_id</text><text x="321" y="408" text-anchor="end" font-size="10" fill="#334155">SERIAL NN</text>
+    <line x1="22" y1="415" x2="330" y2="415" stroke="#e2e8f0"/>
+    <text x="32" y="431" font-size="10.5" fill="#1e293b">UK username</text><text x="321" y="431" text-anchor="end" font-size="10" fill="#334155">VARCHAR(50) NN</text>
+    <text x="32" y="448" font-size="10.5" fill="#1e293b">    full_name</text><text x="321" y="448" text-anchor="end" font-size="10" fill="#334155">VARCHAR(100) NN</text>
+    <text x="32" y="465" font-size="10.5" fill="#1e293b">    password_hash</text><text x="321" y="465" text-anchor="end" font-size="10" fill="#334155">VARCHAR(255) NN</text>
+    <text x="32" y="482" font-size="10.5" fill="#1e293b">    role</text><text x="321" y="482" text-anchor="end" font-size="10" fill="#334155">VARCHAR(20) NN CHK</text>
+    <text x="32" y="499" font-size="10.5" fill="#1e293b">    is_active</text><text x="321" y="499" text-anchor="end" font-size="10" fill="#334155">BOOLEAN NN DEF TRUE</text>
+    <text x="32" y="516" font-size="10.5" fill="#1e293b">    created_at</text><text x="321" y="516" text-anchor="end" font-size="10" fill="#334155">TIMESTAMP NN DEF NOW</text>
+    <line x1="22" y1="526" x2="330" y2="526" stroke="#e2e8f0"/>
+    <text x="32" y="543" font-size="9.5" fill="#475569">CHK: role IN ('OWNER','MEMBER')</text>
+    <text x="32" y="556" font-size="9.5" fill="#475569">PRIV(afterspent_app): SELECT, INSERT, UPDATE</text>
+  </g>
+
+  <!-- 3. audit_logs (Bottom-Left: x=22, y=622, w=308, h=222) -->
+  <g filter="url(#sh)">
+    <rect x="22" y="622" width="308" height="222" rx="8" fill="#fff" stroke="#4338ca" stroke-width="1.8"/>
+    <rect x="22" y="622" width="308" height="28" rx="8" fill="#4338ca"/>
+    <rect x="22" y="640" width="308" height="10" fill="#4338ca"/>
+    <text x="176" y="641" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">«table» audit_logs</text>
+    <text x="32" y="668" font-size="10.5" font-weight="700" fill="#0f172a">PK audit_id</text><text x="321" y="668" text-anchor="end" font-size="10" fill="#334155">SERIAL NN</text>
+    <line x1="22" y1="675" x2="330" y2="675" stroke="#e2e8f0"/>
+    <text x="32" y="691" font-size="10.5" font-weight="600" fill="#4338ca">FK user_id</text><text x="321" y="691" text-anchor="end" font-size="10" fill="#334155">INTEGER NN IDX</text>
+    <text x="32" y="708" font-size="10.5" fill="#1e293b">    action_type</text><text x="321" y="708" text-anchor="end" font-size="10" fill="#334155">VARCHAR(50) NN</text>
+    <text x="32" y="725" font-size="10.5" fill="#1e293b">    entity_name</text><text x="321" y="725" text-anchor="end" font-size="10" fill="#334155">VARCHAR(50) NN</text>
+    <text x="32" y="742" font-size="10.5" fill="#1e293b">    entity_id</text><text x="321" y="742" text-anchor="end" font-size="10" fill="#64748b">INTEGER NULL</text>
+    <text x="32" y="759" font-size="10.5" fill="#1e293b">    details</text><text x="321" y="759" text-anchor="end" font-size="10" fill="#334155">TEXT NN</text>
+    <text x="32" y="776" font-size="10.5" fill="#1e293b">    created_at</text><text x="321" y="776" text-anchor="end" font-size="10" fill="#334155">TIMESTAMP NN IDX(DESC)</text>
+    <line x1="22" y1="786" x2="330" y2="786" stroke="#e2e8f0"/>
+    <text x="32" y="803" font-size="9.3" fill="#475569">IDX: idx_audit_logs_created_at (DESC), idx_audit_logs_user</text>
+    <text x="32" y="818" font-size="9.3" font-weight="600" fill="#4338ca">PRIV(afterspent_app): SELECT, INSERT (Append-Only)</text>
+    <text x="32" y="833" font-size="9.3" fill="#475569">FK: user_id → users(user_id) ON DELETE RESTRICT</text>
+  </g>
+
+  <!-- 4. wallets (Center Top: x=394, y=96, w=316, h=262) -->
+  <g filter="url(#sh)">
+    <rect x="394" y="96" width="316" height="262" rx="8" fill="#fff" stroke="#059669" stroke-width="1.8"/>
+    <rect x="394" y="96" width="316" height="28" rx="8" fill="#059669"/>
+    <rect x="394" y="114" width="316" height="10" fill="#059669"/>
+    <text x="552" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">«table» wallets</text>
+    <text x="404" y="142" font-size="10.5" font-weight="700" fill="#0f172a">PK wallet_id</text><text x="701" y="142" text-anchor="end" font-size="10" fill="#334155">SERIAL NN</text>
+    <line x1="394" y1="149" x2="710" y2="149" stroke="#e2e8f0"/>
+    <text x="404" y="165" font-size="10.5" fill="#1e293b">UK wallet_code</text><text x="701" y="165" text-anchor="end" font-size="10" fill="#334155">VARCHAR(20) NN</text>
+    <text x="404" y="182" font-size="10.5" fill="#1e293b">    wallet_name</text><text x="701" y="182" text-anchor="end" font-size="10" fill="#334155">VARCHAR(100) NN</text>
+    <text x="404" y="199" font-size="10.5" fill="#1e293b">    wallet_type</text><text x="701" y="199" text-anchor="end" font-size="10" fill="#334155">VARCHAR(30) NN CHK</text>
+    <text x="404" y="216" font-size="10.5" fill="#1e293b">    balance</text><text x="701" y="216" text-anchor="end" font-size="10" fill="#334155">NUMERIC(12,2) NN DEF 0 CHK(≥0)</text>
+    <text x="404" y="233" font-size="10.5" fill="#1e293b">    low_balance_threshold</text><text x="701" y="233" text-anchor="end" font-size="10" fill="#334155">NUMERIC(12,2) NN DEF 500</text>
+    <text x="404" y="250" font-size="10.5" fill="#1e293b">    is_active</text><text x="701" y="250" text-anchor="end" font-size="10" fill="#334155">BOOLEAN NN DEF TRUE</text>
+    <text x="404" y="267" font-size="10.5" font-weight="600" fill="#059669">FK created_by</text><text x="701" y="267" text-anchor="end" font-size="10" fill="#334155">INTEGER NN RESTRICT</text>
+    <text x="404" y="284" font-size="10.5" fill="#1e293b">    created_at / updated_at</text><text x="701" y="284" text-anchor="end" font-size="10" fill="#334155">TIMESTAMP NN DEF NOW</text>
+    <line x1="394" y1="294" x2="710" y2="294" stroke="#e2e8f0"/>
+    <text x="404" y="311" font-size="9.3" fill="#475569">CHK: wallet_type IN ('CASH','E_WALLET','BANK','SAVINGS')</text>
+    <text x="404" y="326" font-size="9.3" fill="#475569">CHK: balance &gt;= 0.00 AND low_balance_threshold &gt;= 0.00</text>
+    <text x="404" y="341" font-size="9.3" fill="#475569">LOCK: Row locked via SELECT ... FOR UPDATE on posting</text>
+  </g>
+
+  <!-- 5. wallet_topups (Mid-Right Top: x=778, y=96, w=292, h=220) -->
+  <g filter="url(#sh)">
+    <rect x="778" y="96" width="292" height="220" rx="8" fill="#fff" stroke="#0284c7" stroke-width="1.8"/>
+    <rect x="778" y="96" width="292" height="28" rx="8" fill="#0284c7"/>
+    <rect x="778" y="114" width="292" height="10" fill="#0284c7"/>
+    <text x="924" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">«table» wallet_topups</text>
+    <text x="788" y="142" font-size="10.5" font-weight="700" fill="#0f172a">PK topup_id</text><text x="1061" y="142" text-anchor="end" font-size="10" fill="#334155">SERIAL NN</text>
+    <line x1="778" y1="149" x2="1070" y2="149" stroke="#e2e8f0"/>
+    <text x="788" y="165" font-size="10.5" font-weight="600" fill="#0284c7">FK wallet_id</text><text x="1061" y="165" text-anchor="end" font-size="10" fill="#334155">INTEGER NN IDX</text>
+    <text x="788" y="182" font-size="10.5" font-weight="600" fill="#0284c7">FK created_by</text><text x="1061" y="182" text-anchor="end" font-size="10" fill="#334155">INTEGER NN RESTRICT</text>
+    <text x="788" y="199" font-size="10.5" fill="#1e293b">    source_name</text><text x="1061" y="199" text-anchor="end" font-size="10" fill="#334155">VARCHAR(120) NN</text>
+    <text x="788" y="216" font-size="10.5" fill="#1e293b">    amount</text><text x="1061" y="216" text-anchor="end" font-size="10" fill="#334155">NUMERIC(12,2) NN CHK(&gt;0)</text>
+    <text x="788" y="233" font-size="10.5" fill="#1e293b">    topup_date</text><text x="1061" y="233" text-anchor="end" font-size="10" fill="#334155">DATE NN IDX</text>
+    <text x="788" y="250" font-size="10.5" fill="#1e293b">    notes</text><text x="1061" y="250" text-anchor="end" font-size="10" fill="#64748b">TEXT NULL</text>
+    <text x="788" y="267" font-size="10.5" fill="#1e293b">    created_at</text><text x="1061" y="267" text-anchor="end" font-size="10" fill="#334155">TIMESTAMP NN DEF NOW</text>
+    <line x1="778" y1="277" x2="1070" y2="277" stroke="#e2e8f0"/>
+    <text x="788" y="294" font-size="9.3" fill="#475569">IDX: idx_topups_wallet_date (wallet_id, topup_date)</text>
+    <text x="788" y="308" font-size="9.3" fill="#475569">PRIV(afterspent_app): SELECT, INSERT</text>
+  </g>
+
+  <!-- 6. wallet_requests (Far-Right Top: x=1122, y=96, w=316, h=332) -->
+  <g filter="url(#sh)">
+    <rect x="1122" y="96" width="316" height="332" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.8"/>
+    <rect x="1122" y="96" width="316" height="28" rx="8" fill="#7c3aed"/>
+    <rect x="1122" y="114" width="316" height="10" fill="#7c3aed"/>
+    <text x="1280" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">«table» wallet_requests</text>
+    <text x="1132" y="141" font-size="10.3" font-weight="700" fill="#0f172a">PK request_id</text><text x="1429" y="141" text-anchor="end" font-size="9.8" fill="#334155">SERIAL NN</text>
+    <line x1="1122" y1="147" x2="1438" y2="147" stroke="#e2e8f0"/>
+    <text x="1132" y="162" font-size="10.3" font-weight="600" fill="#7c3aed">FK requested_by</text><text x="1429" y="162" text-anchor="end" font-size="9.8" fill="#334155">INTEGER NN IDX RESTRICT</text>
+    <text x="1132" y="178" font-size="10.3" fill="#1e293b">    wallet_code</text><text x="1429" y="178" text-anchor="end" font-size="9.8" fill="#334155">VARCHAR(20) NN</text>
+    <text x="1132" y="194" font-size="10.3" fill="#1e293b">    wallet_name</text><text x="1429" y="194" text-anchor="end" font-size="9.8" fill="#334155">VARCHAR(100) NN</text>
+    <text x="1132" y="210" font-size="10.3" fill="#1e293b">    wallet_type</text><text x="1429" y="210" text-anchor="end" font-size="9.8" fill="#334155">VARCHAR(30) NN CHK</text>
+    <text x="1132" y="226" font-size="10.3" fill="#1e293b">    initial_balance</text><text x="1429" y="226" text-anchor="end" font-size="9.8" fill="#334155">NUMERIC(12,2) NN CHK(≥0)</text>
+    <text x="1132" y="242" font-size="10.3" fill="#1e293b">    low_balance_threshold</text><text x="1429" y="242" text-anchor="end" font-size="9.8" fill="#334155">NUMERIC(12,2) NN DEF 500</text>
+    <text x="1132" y="258" font-size="10.3" fill="#1e293b">    reason</text><text x="1429" y="258" text-anchor="end" font-size="9.8" fill="#334155">TEXT NN</text>
+    <text x="1132" y="274" font-size="10.3" fill="#1e293b">    status</text><text x="1429" y="274" text-anchor="end" font-size="9.8" fill="#334155">VARCHAR(20) NN DEF 'PENDING'</text>
+    <text x="1132" y="290" font-size="10.3" font-weight="600" fill="#7c3aed">FK reviewed_by</text><text x="1429" y="290" text-anchor="end" font-size="9.8" fill="#64748b">INTEGER NULL RESTRICT</text>
+    <text x="1132" y="306" font-size="10.3" fill="#1e293b">    review_notes / reviewed_at</text><text x="1429" y="306" text-anchor="end" font-size="9.8" fill="#64748b">TEXT / TIMESTAMP NULL</text>
+    <text x="1132" y="322" font-size="10.3" font-weight="600" fill="#059669">FK created_wallet_id</text><text x="1429" y="322" text-anchor="end" font-size="9.8" fill="#64748b">INTEGER NULL SET NULL</text>
+    <text x="1132" y="338" font-size="10.3" fill="#1e293b">    created_at</text><text x="1429" y="338" text-anchor="end" font-size="9.8" fill="#334155">TIMESTAMP NN IDX(DESC)</text>
+    <line x1="1122" y1="348" x2="1438" y2="348" stroke="#e2e8f0"/>
+    <text x="1132" y="364" font-size="9.1" fill="#475569">CHK: status IN ('PENDING','APPROVED','REJECTED')</text>
+    <text x="1132" y="378" font-size="9.1" fill="#475569">IDX: idx_wallet_requests_status (status, created_at DESC)</text>
+    <text x="1132" y="392" font-size="9.1" fill="#475569">IDX: idx_wallet_requests_user (requested_by)</text>
+    <text x="1132" y="406" font-size="9.1" fill="#475569">PRIV(afterspent_app): SELECT, INSERT, UPDATE</text>
+  </g>
+
+  <!-- 7. expense_vouchers (Center Bottom: x=394, y=456, w=316, h=312) -->
+  <g filter="url(#sh)">
+    <rect x="394" y="456" width="316" height="312" rx="8" fill="#fff" stroke="#059669" stroke-width="1.8"/>
+    <rect x="394" y="456" width="316" height="28" rx="8" fill="#059669"/>
+    <rect x="394" y="474" width="316" height="10" fill="#059669"/>
+    <text x="552" y="475" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">«table» expense_vouchers</text>
+    <text x="404" y="502" font-size="10.5" font-weight="700" fill="#0f172a">PK voucher_id</text><text x="701" y="502" text-anchor="end" font-size="10" fill="#334155">SERIAL NN</text>
+    <line x1="394" y1="509" x2="710" y2="509" stroke="#e2e8f0"/>
+    <text x="404" y="525" font-size="10.5" fill="#1e293b">UK voucher_no</text><text x="701" y="525" text-anchor="end" font-size="10" fill="#334155">VARCHAR(30) NN</text>
+    <text x="404" y="542" font-size="10.5" font-weight="600" fill="#059669">FK wallet_id</text><text x="701" y="542" text-anchor="end" font-size="10" fill="#334155">INTEGER NN IDX</text>
+    <text x="404" y="559" font-size="10.5" font-weight="600" fill="#059669">FK created_by</text><text x="701" y="559" text-anchor="end" font-size="10" fill="#334155">INTEGER NN IDX</text>
+    <text x="404" y="576" font-size="10.5" fill="#1e293b">    merchant_name</text><text x="701" y="576" text-anchor="end" font-size="10" fill="#334155">VARCHAR(120) NN IDX</text>
+    <text x="404" y="593" font-size="10.5" fill="#1e293b">    expense_date</text><text x="701" y="593" text-anchor="end" font-size="10" fill="#334155">DATE NN IDX</text>
+    <text x="404" y="610" font-size="10.5" fill="#1e293b">    status</text><text x="701" y="610" text-anchor="end" font-size="10" fill="#334155">VARCHAR(15) NN DEF 'DRAFT'</text>
+    <text x="404" y="627" font-size="10.5" fill="#1e293b">    total_amount</text><text x="701" y="627" text-anchor="end" font-size="10" fill="#334155">NUMERIC(12,2) NN CHK(≥0)</text>
+    <text x="404" y="644" font-size="10.5" fill="#1e293b">    notes</text><text x="701" y="644" text-anchor="end" font-size="10" fill="#64748b">TEXT NULL</text>
+    <text x="404" y="661" font-size="10.5" fill="#1e293b">    posted_at</text><text x="701" y="661" text-anchor="end" font-size="10" fill="#64748b">TIMESTAMP NULL</text>
+    <text x="404" y="678" font-size="10.5" fill="#1e293b">    created_at</text><text x="701" y="678" text-anchor="end" font-size="10" fill="#334155">TIMESTAMP NN DEF NOW</text>
+    <line x1="394" y1="688" x2="710" y2="688" stroke="#e2e8f0"/>
+    <text x="404" y="705" font-size="9.3" fill="#475569">CHK: status IN ('DRAFT','POSTED')</text>
+    <text x="404" y="720" font-size="9.3" fill="#475569">IDX: idx_vouchers_status_date (status, expense_date)</text>
+    <text x="404" y="735" font-size="9.3" fill="#475569">IDX: idx_vouchers_merchant (LOWER(merchant_name))</text>
+    <text x="404" y="750" font-size="9.3" fill="#475569">IDX: idx_vouchers_wallet, idx_vouchers_created_by</text>
+  </g>
+
+  <!-- 8. voucher_items (Mid-Right Bottom: x=778, y=456, w=292, h=222) -->
+  <g filter="url(#sh)">
+    <rect x="778" y="456" width="292" height="222" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+    <rect x="778" y="456" width="292" height="28" rx="8" fill="#d97706"/>
+    <rect x="778" y="474" width="292" height="10" fill="#d97706"/>
+    <text x="924" y="475" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">«table» voucher_items</text>
+    <text x="788" y="502" font-size="10.5" font-weight="700" fill="#0f172a">PK item_id</text><text x="1061" y="502" text-anchor="end" font-size="10" fill="#334155">SERIAL NN</text>
+    <line x1="778" y1="509" x2="1070" y2="509" stroke="#fde68a"/>
+    <text x="788" y="525" font-size="10.5" font-weight="600" fill="#b45309">FK voucher_id</text><text x="1061" y="525" text-anchor="end" font-size="10" fill="#334155">INTEGER NN IDX</text>
+    <text x="788" y="542" font-size="10.5" font-weight="600" fill="#b45309">FK category_id</text><text x="1061" y="542" text-anchor="end" font-size="10" fill="#334155">INTEGER NN IDX</text>
+    <text x="788" y="559" font-size="10.5" fill="#1e293b">    item_description</text><text x="1061" y="559" text-anchor="end" font-size="10" fill="#334155">VARCHAR(150) NN</text>
+    <text x="788" y="576" font-size="10.5" fill="#1e293b">    quantity</text><text x="1061" y="576" text-anchor="end" font-size="10" fill="#334155">INTEGER NN CHK(&gt;0)</text>
+    <text x="788" y="593" font-size="10.5" fill="#1e293b">    unit_price</text><text x="1061" y="593" text-anchor="end" font-size="10" fill="#334155">NUMERIC(12,2) CHK(&gt;0)</text>
+    <line x1="778" y1="607" x2="1070" y2="607" stroke="#fde68a"/>
+    <text x="788" y="624" font-size="9.5" fill="#78350f">FK voucher_id: ON DELETE CASCADE</text>
+    <text x="788" y="639" font-size="9.5" fill="#78350f">FK category_id: ON DELETE RESTRICT</text>
+    <text x="788" y="654" font-size="9.5" fill="#78350f">IDX: idx_voucher_items_voucher, idx_voucher_items_category</text>
+    <text x="788" y="668" font-size="9.5" fill="#78350f">PRIV(afterspent_app): SELECT, INSERT, UPDATE, DELETE</text>
+  </g>
+
+  <!-- 9. categories (Far-Right Bottom: x=1162, y=492, w=276, h=202) -->
+  <g filter="url(#sh)">
+    <rect x="1162" y="492" width="276" height="202" rx="8" fill="#fff" stroke="#b45309" stroke-width="1.8"/>
+    <rect x="1162" y="492" width="276" height="28" rx="8" fill="#b45309"/>
+    <rect x="1162" y="510" width="276" height="10" fill="#b45309"/>
+    <text x="1300" y="511" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">«table» categories</text>
+    <text x="1172" y="538" font-size="10.5" font-weight="700" fill="#0f172a">PK category_id</text><text x="1429" y="538" text-anchor="end" font-size="10" fill="#334155">SERIAL NN</text>
+    <line x1="1162" y1="545" x2="1438" y2="545" stroke="#e2e8f0"/>
+    <text x="1172" y="561" font-size="10.5" fill="#1e293b">UK category_code</text><text x="1429" y="561" text-anchor="end" font-size="10" fill="#334155">VARCHAR(20) NN</text>
+    <text x="1172" y="578" font-size="10.5" fill="#1e293b">UK category_name</text><text x="1429" y="578" text-anchor="end" font-size="10" fill="#334155">VARCHAR(80) NN</text>
+    <text x="1172" y="595" font-size="10.5" fill="#1e293b">    monthly_budget</text><text x="1429" y="595" text-anchor="end" font-size="10" fill="#334155">NUMERIC(12,2) DEF 0</text>
+    <text x="1172" y="612" font-size="10.5" fill="#1e293b">    is_active</text><text x="1429" y="612" text-anchor="end" font-size="10" fill="#334155">BOOLEAN DEF TRUE</text>
+    <text x="1172" y="629" font-size="10.5" fill="#1e293b">    created_at</text><text x="1429" y="629" text-anchor="end" font-size="10" fill="#334155">TIMESTAMP NN</text>
+    <line x1="1162" y1="642" x2="1438" y2="642" stroke="#e2e8f0"/>
+    <text x="1172" y="659" font-size="9.5" fill="#475569">CHK: monthly_budget &gt;= 0.00</text>
+    <text x="1172" y="674" font-size="9.5" fill="#475569">PRIV(afterspent_app): SELECT, INSERT, UPDATE</text>
+  </g>
+
+  <!-- ==================== CROW'S FOOT CONNECTORS ==================== -->
+  <!-- users || to || accounts (1:1) -->
+  <line x1="176" y1="362" x2="176" y2="310" stroke="#d96c88" stroke-width="2.2"/>
+  <line x1="169" y1="352" x2="183" y2="352" stroke="#d96c88" stroke-width="2"/>
+  <line x1="169" y1="346" x2="183" y2="346" stroke="#d96c88" stroke-width="2"/>
+  <line x1="169" y1="321" x2="183" y2="321" stroke="#d96c88" stroke-width="2"/>
+  <line x1="169" y1="327" x2="183" y2="327" stroke="#d96c88" stroke-width="2"/>
+
+  <!-- users || to o< wallets -->
+  <polyline points="330,418 362,418 362,212 394,212" fill="none" stroke="#334155" stroke-width="2"/>
+  <line x1="340" y1="411" x2="340" y2="425" stroke="#334155" stroke-width="2"/>
+  <line x1="346" y1="411" x2="346" y2="425" stroke="#334155" stroke-width="2"/>
+  <circle cx="374" cy="212" r="4" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <line x1="381" y1="212" x2="394" y2="205" stroke="#334155" stroke-width="2"/>
+  <line x1="381" y1="212" x2="394" y2="219" stroke="#334155" stroke-width="2"/>
+
+  <!-- users || to o< expense_vouchers -->
+  <polyline points="330,504 362,504 362,559 394,559" fill="none" stroke="#334155" stroke-width="2"/>
+  <line x1="340" y1="497" x2="340" y2="511" stroke="#334155" stroke-width="2"/>
+  <line x1="346" y1="497" x2="346" y2="511" stroke="#334155" stroke-width="2"/>
+  <circle cx="374" cy="559" r="4" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <line x1="381" y1="559" x2="394" y2="552" stroke="#334155" stroke-width="2"/>
+  <line x1="381" y1="559" x2="394" y2="566" stroke="#334155" stroke-width="2"/>
+
+  <!-- users || to o< audit_logs -->
+  <line x1="176" y1="564" x2="176" y2="622" stroke="#334155" stroke-width="2"/>
+  <line x1="169" y1="575" x2="183" y2="575" stroke="#334155" stroke-width="2"/>
+  <line x1="169" y1="581" x2="183" y2="581" stroke="#334155" stroke-width="2"/>
+  <circle cx="176" cy="602" r="4" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <line x1="176" y1="609" x2="169" y2="622" stroke="#334155" stroke-width="2"/>
+  <line x1="176" y1="609" x2="183" y2="622" stroke="#334155" stroke-width="2"/>
+
+  <!-- users || to o< wallet_topups & wallet_requests (top bus at y=68) -->
+  <polyline points="330,390 348,390 348,68 1280,68 1280,96" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="924" y1="68" x2="924" y2="96" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <circle cx="924" cy="82" r="3.5" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="924" y1="87" x2="918" y2="96" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="924" y1="87" x2="930" y2="96" stroke="#64748b" stroke-width="1.6"/>
+  <circle cx="1280" cy="82" r="3.5" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.6"/>
+  <line x1="1280" y1="87" x2="1274" y2="96" stroke="#7c3aed" stroke-width="1.6"/>
+  <line x1="1280" y1="87" x2="1286" y2="96" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="1150" y="64" text-anchor="middle" font-size="9.5" fill="#6d28d9">requested_by / reviewed_by (FK → users)</text>
+
+  <!-- wallets || to o< wallet_topups -->
+  <line x1="710" y1="184" x2="778" y2="184" stroke="#334155" stroke-width="2"/>
+  <line x1="721" y1="177" x2="721" y2="191" stroke="#334155" stroke-width="2"/>
+  <line x1="727" y1="177" x2="727" y2="191" stroke="#334155" stroke-width="2"/>
+  <circle cx="758" cy="184" r="4" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <line x1="765" y1="184" x2="778" y2="177" stroke="#334155" stroke-width="2"/>
+  <line x1="765" y1="184" x2="778" y2="191" stroke="#334155" stroke-width="2"/>
+
+  <!-- wallets o| to o< wallet_requests (clean lane below wallet_topups at y=338) -->
+  <line x1="710" y1="338" x2="1122" y2="338" stroke="#7c3aed" stroke-width="2"/>
+  <line x1="721" y1="331" x2="721" y2="345" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="730" cy="338" r="4" fill="#f8fafc" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="1102" cy="338" r="4" fill="#f8fafc" stroke="#7c3aed" stroke-width="2"/>
+  <line x1="1109" y1="338" x2="1122" y2="331" stroke="#7c3aed" stroke-width="2"/>
+  <line x1="1109" y1="338" x2="1122" y2="345" stroke="#7c3aed" stroke-width="2"/>
+  <text x="924" y="354" text-anchor="middle" font-size="9.5" fill="#6d28d9">FK created_wallet_id → wallets(wallet_id) ON DELETE SET NULL</text>
+
+  <!-- wallets || to o< expense_vouchers -->
+  <line x1="552" y1="358" x2="552" y2="456" stroke="#334155" stroke-width="2"/>
+  <line x1="545" y1="369" x2="559" y2="369" stroke="#334155" stroke-width="2"/>
+  <line x1="545" y1="375" x2="559" y2="375" stroke="#334155" stroke-width="2"/>
+  <circle cx="552" cy="436" r="4" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <line x1="552" y1="443" x2="545" y2="456" stroke="#334155" stroke-width="2"/>
+  <line x1="552" y1="443" x2="559" y2="456" stroke="#334155" stroke-width="2"/>
+
+  <!-- expense_vouchers || to |< voucher_items -->
+  <line x1="710" y1="528" x2="778" y2="528" stroke="#b45309" stroke-width="2"/>
+  <line x1="720" y1="521" x2="720" y2="535" stroke="#b45309" stroke-width="2"/>
+  <line x1="726" y1="521" x2="726" y2="535" stroke="#b45309" stroke-width="2"/>
+  <line x1="762" y1="521" x2="762" y2="535" stroke="#b45309" stroke-width="2"/>
+  <line x1="766" y1="528" x2="778" y2="521" stroke="#b45309" stroke-width="2"/>
+  <line x1="766" y1="528" x2="778" y2="535" stroke="#b45309" stroke-width="2"/>
+
+  <!-- categories || to o< voucher_items -->
+  <line x1="1162" y1="558" x2="1070" y2="558" stroke="#b45309" stroke-width="2"/>
+  <line x1="1152" y1="551" x2="1152" y2="565" stroke="#b45309" stroke-width="2"/>
+  <line x1="1146" y1="551" x2="1146" y2="565" stroke="#b45309" stroke-width="2"/>
+  <circle cx="1089" cy="558" r="4" fill="#f8fafc" stroke="#b45309" stroke-width="2"/>
+  <line x1="1082" y1="558" x2="1070" y2="551" stroke="#b45309" stroke-width="2"/>
+  <line x1="1082" y1="558" x2="1070" y2="565" stroke="#b45309" stroke-width="2"/>
+
+  <!-- PHYSICAL LEGEND -->
+  <rect x="22" y="868" width="1416" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="40" y="891" font-size="11" font-weight="700" fill="#0f172a">Physical Notation Legend:</text>
+  <text x="192" y="891" font-size="10.5" fill="#334155">«table» = PostgreSQL Relation · PK = Primary Key · FK = Foreign Key · UK = UNIQUE · NN = NOT NULL · DEF = DEFAULT · CHK = CHECK · IDX = B-Tree Index.</text>
+  <text x="40" y="913" font-size="10.5" fill="#475569">Crow's Foot Cardinalities: || (1..1) · o| (0..1) · o&lt; (0..N) · |&lt; (1..N). Database Engine: PostgreSQL 17.12 · 9 Tables · 12 Indexes · Least-Privilege Role: afterspent_app.</text>
+</svg>

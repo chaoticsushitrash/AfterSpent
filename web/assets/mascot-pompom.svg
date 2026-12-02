@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 210" width="180" height="210" fill="none">
+  <ellipse cx="90" cy="190" rx="48" ry="9" fill="#FCE2E9"/>
+  <!-- Butter-cream pudding puppy with beret (Pompompurin-inspired cozy cutie) -->
+  <!-- Floppy golden ears -->
+  <ellipse cx="44" cy="106" rx="14" ry="22" transform="rotate(18 44 106)" fill="#FFF2B8" stroke="#3D2E32" stroke-width="2.5"/>
+  <ellipse cx="136" cy="106" rx="14" ry="22" transform="rotate(-18 136 106)" fill="#FFF2B8" stroke="#3D2E32" stroke-width="2.5"/>
+  <!-- Round chubby head + body -->
+  <path d="M52 106 C50 68 130 68 128 106 C136 134 134 178 108 184 L72 184 C46 178 44 134 52 106 Z"
+        fill="#FFF2B8" stroke="#3D2E32" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Chocolate-brown beret hat -->
+  <ellipse cx="90" cy="68" rx="30" ry="12" fill="#7A4F42" stroke="#3D2E32" stroke-width="2.4"/>
+  <path d="M90 56 L90 48" stroke="#3D2E32" stroke-width="3" stroke-linecap="round"/>
+  <!-- Tiny dot eyes, blush & sweet w-mouth -->
+  <circle cx="72" cy="102" r="3.4" fill="#3D2E32"/>
+  <circle cx="108" cy="102" r="3.4" fill="#3D2E32"/>
+  <ellipse cx="62" cy="112" rx="7" ry="4" fill="#FFD6E0"/>
+  <ellipse cx="118" cy="112" rx="7" ry="4" fill="#FFD6E0"/>
+  <path d="M84 108 Q87 113 90 109 Q93 113 96 108" stroke="#3D2E32" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Baby-pink bow tie -->
+  <path d="M90 132 C80 124 74 136 85 138 Z" fill="#FFB7C5" stroke="#3D2E32" stroke-width="1.9"/>
+  <path d="M90 132 C100 124 106 136 95 138 Z" fill="#FFB7C5" stroke="#3D2E32" stroke-width="1.9"/>
+  <circle cx="90" cy="134" r="3" fill="#F48CA4" stroke="#3D2E32" stroke-width="1.8"/>
+  <!-- Little paws -->
+  <ellipse cx="60" cy="148" rx="10" ry="7" fill="#FFF2B8" stroke="#3D2E32" stroke-width="2.3"/>
+  <ellipse cx="120" cy="148" rx="10" ry="7" fill="#FFF2B8" stroke="#3D2E32" stroke-width="2.3"/>
+</svg>

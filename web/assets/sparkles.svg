@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 96" width="180" height="96" fill="none">
+  <!-- Hand-drawn minimalist four-point sparkles (inspired by Homelife Dashboard) -->
+  <path d="M74 10 C76 37 82 44 114 48 C82 52 76 59 74 86 C72 59 66 52 34 48 C66 44 72 37 74 10 Z"
+        stroke="#3D2E32" stroke-width="2.4" stroke-linejoin="round" fill="#FFE6EE"/>
+  <path d="M134 10 C135.5 23 139 27 154 29 C139 31 135.5 35 134 48 C132.5 35 129 31 114 29 C129 27 132.5 23 134 10 Z"
+        stroke="#3D2E32" stroke-width="2" stroke-linejoin="round" fill="#FFFFFF"/>
+  <path d="M22 22 C23 28 25 30 31 31 C25 32 23 34 22 40 C21 34 19 32 13 31 C19 30 21 28 22 22 Z"
+        stroke="#E48EA3" stroke-width="1.8" stroke-linejoin="round" fill="#FFD6E0"/>
+  <circle cx="118" cy="70" r="3" fill="#FFB7C5"/>
+  <circle cx="152" cy="56" r="2.2" fill="#F4C2C2"/>
+</svg>

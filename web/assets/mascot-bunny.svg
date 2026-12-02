@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 210" width="180" height="210" fill="none">
+  <!-- Soft pastel aura -->
+  <ellipse cx="90" cy="192" rx="46" ry="9" fill="#FCE2E9"/>
+  <!-- Minimalist white bunny (Miffy-inspired coquette pastel plush) -->
+  <!-- Left & right tall bunny ears -->
+  <path d="M62 82 C54 44 58 14 71 14 C84 14 86 44 82 78 Z" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M98 78 C94 44 96 14 109 14 C122 14 126 44 118 82 Z" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Soft pink inner ears -->
+  <path d="M67 70 C63 46 65 26 71 26 C77 26 78 46 76 68 Z" fill="#FFD6E0"/>
+  <path d="M104 68 C102 46 103 26 109 26 C115 26 117 46 113 70 Z" fill="#FFD6E0"/>
+  <!-- Head -->
+  <ellipse cx="90" cy="96" rx="44" ry="36" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.6"/>
+  <!-- Cute pink ribbon bow on left ear -->
+  <path d="M56 58 C44 48 42 66 56 64 Z" fill="#FFB7C5" stroke="#3D2E32" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M68 58 C80 48 82 66 68 64 Z" fill="#FFB7C5" stroke="#3D2E32" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="62" cy="61" r="4.5" fill="#F49CB0" stroke="#3D2E32" stroke-width="2"/>
+  <!-- Rosy blush cheeks -->
+  <ellipse cx="64" cy="105" rx="7" ry="4.2" fill="#FFD6E0"/>
+  <ellipse cx="116" cy="105" rx="7" ry="4.2" fill="#FFD6E0"/>
+  <!-- Classic dot eyes & tiny 'x' nose/mouth -->
+  <circle cx="72" cy="96" r="3.4" fill="#3D2E32"/>
+  <circle cx="108" cy="96" r="3.4" fill="#3D2E32"/>
+  <path d="M85.5 104 L94.5 111 M94.5 104 L85.5 111" stroke="#3D2E32" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Arms -->
+  <ellipse cx="52" cy="150" rx="12" ry="8" transform="rotate(-24 52 150)" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.5"/>
+  <ellipse cx="128" cy="150" rx="12" ry="8" transform="rotate(24 128 150)" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.5"/>
+  <!-- Feet -->
+  <ellipse cx="72" cy="186" rx="13" ry="8" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.5"/>
+  <ellipse cx="108" cy="186" rx="13" ry="8" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.5"/>
+  <!-- Baby-pink A-line pinafore dress -->
+  <path d="M64 130 L116 130 L126 180 C110 186 70 186 54 180 Z" fill="#F4C2C2" stroke="#3D2E32" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- White collar bow -->
+  <path d="M90 134 C80 126 73 136 84 140 Z" fill="#FFFFFF" stroke="#3D2E32" stroke-width="1.8"/>
+  <path d="M90 134 C100 126 107 136 96 140 Z" fill="#FFFFFF" stroke="#3D2E32" stroke-width="1.8"/>
+  <circle cx="90" cy="136" r="3" fill="#FFD6E0" stroke="#3D2E32" stroke-width="1.8"/>
+  <!-- Little pearl buttons -->
+  <circle cx="90" cy="153" r="3" fill="#FFFFFF" stroke="#3D2E32" stroke-width="1.6"/>
+  <circle cx="90" cy="166" r="3" fill="#FFFFFF" stroke="#3D2E32" stroke-width="1.6"/>
+  <!-- Tiny floating heart -->
+  <path d="M148 76 C148 71 141 71 141 76 C141 81 148 85 148 85 C148 85 155 81 155 76 C155 71 148 71 148 76 Z" fill="#FFB7C5"/>
+</svg>

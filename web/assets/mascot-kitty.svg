@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 210" width="180" height="210" fill="none">
+  <ellipse cx="90" cy="192" rx="48" ry="9" fill="#FCE2E9"/>
+  <!-- Sweet white kitty (Hello Kitty-inspired pastel bow & overalls) -->
+  <!-- Cat ears -->
+  <path d="M46 76 L54 34 L82 54 Z" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M134 76 L126 34 L98 54 Z" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M54 66 L58 45 L74 56 Z" fill="#FFD6E0"/>
+  <!-- Head -->
+  <ellipse cx="90" cy="92" rx="50" ry="39" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.6"/>
+  <!-- Signature baby-pink bow over right ear -->
+  <ellipse cx="109" cy="54" rx="13" ry="10" transform="rotate(-18 109 54)" fill="#FFB7C5" stroke="#3D2E32" stroke-width="2.2"/>
+  <ellipse cx="131" cy="64" rx="13" ry="10" transform="rotate(24 131 64)" fill="#FFB7C5" stroke="#3D2E32" stroke-width="2.2"/>
+  <circle cx="120" cy="59" r="6" fill="#F48CA4" stroke="#3D2E32" stroke-width="2.2"/>
+  <!-- Whiskers -->
+  <path d="M30 86 L48 90 M28 96 L47 97 M31 107 L49 104" stroke="#3D2E32" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M150 86 L132 90 M152 96 L133 97 M149 107 L131 104" stroke="#3D2E32" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Blush, oval eyes, golden button nose -->
+  <ellipse cx="62" cy="105" rx="7.5" ry="4.2" fill="#FFD6E0"/>
+  <ellipse cx="118" cy="105" rx="7.5" ry="4.2" fill="#FFD6E0"/>
+  <ellipse cx="68" cy="95" rx="3.4" ry="4.5" fill="#3D2E32"/>
+  <ellipse cx="112" cy="95" rx="3.4" ry="4.5" fill="#3D2E32"/>
+  <ellipse cx="90" cy="103" rx="5.5" ry="3.8" fill="#FDE08D" stroke="#3D2E32" stroke-width="2"/>
+  <!-- Arms -->
+  <ellipse cx="52" cy="150" rx="12" ry="8" transform="rotate(-20 52 150)" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.5"/>
+  <ellipse cx="128" cy="150" rx="12" ry="8" transform="rotate(20 128 150)" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.5"/>
+  <!-- Feet -->
+  <ellipse cx="72" cy="186" rx="13" ry="8" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.5"/>
+  <ellipse cx="108" cy="186" rx="13" ry="8" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.5"/>
+  <!-- Soft pastel pink sweater + overalls -->
+  <path d="M62 130 L118 130 L125 180 C108 186 72 186 55 180 Z" fill="#FFD6E0" stroke="#3D2E32" stroke-width="2.6" stroke-linejoin="round"/>
+  <rect x="70" y="144" width="40" height="36" rx="6" fill="#F4C2C2" stroke="#3D2E32" stroke-width="2.2"/>
+  <circle cx="78" cy="151" r="2.8" fill="#FFFFFF" stroke="#3D2E32" stroke-width="1.6"/>
+  <circle cx="102" cy="151" r="2.8" fill="#FFFFFF" stroke="#3D2E32" stroke-width="1.6"/>
+  <!-- Little sparkle -->
+  <path d="M36 42 C37 48 39 50 45 51 C39 52 37 54 36 60 C35 54 33 52 27 51 C33 50 35 48 36 42 Z" fill="#FFB7C5"/>
+</svg>

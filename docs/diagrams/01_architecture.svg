@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 440" width="1120" height="440" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1120" height="440" fill="#f8fafc" rx="12"/>
+  <text x="560" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">AfterSpent — Three-Tier Client–Server Architecture</text>
+  <text x="560" y="54" text-anchor="middle" font-size="12" fill="#64748b">Strict separation of presentation, business/security enforcement, and PostgreSQL data storage (zero DB credentials in browser)</text>
+
+  <!-- TIER 1: CLIENT -->
+  <rect x="28" y="80" width="248" height="305" rx="10" fill="#ffffff" stroke="#0ea5e9" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="28" y="80" width="248" height="36" rx="10" fill="#0284c7"/>
+  <rect x="28" y="106" width="248" height="10" fill="#0284c7"/>
+  <text x="152" y="103" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">1. Client Interface (Browser)</text>
+
+  <rect x="44" y="132" width="216" height="76" rx="7" fill="#f0f9ff" stroke="#bae6fd"/>
+  <text x="152" y="151" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">AfterSpent Web UI</text>
+  <text x="152" y="168" text-anchor="middle" font-size="10.5" fill="#334155">HTML5 · CSS3 · Vanilla JS</text>
+  <text x="152" y="184" text-anchor="middle" font-size="10.5" fill="#334155">PHP (₱) Dashboard, Calendar, Search</text>
+  <text x="152" y="199" text-anchor="middle" font-size="10" fill="#475569">Profile Picker &amp; Wallet Request Forms</text>
+
+  <rect x="44" y="220" width="216" height="66" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="152" y="239" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Client Responsibilities</text>
+  <text x="152" y="255" text-anchor="middle" font-size="10.5" fill="#475569">• Render role-filtered views</text>
+  <text x="152" y="270" text-anchor="middle" font-size="10.5" fill="#475569">• Send JSON + HttpOnly Cookie</text>
+
+  <rect x="44" y="298" width="216" height="68" rx="7" fill="#fef2f2" stroke="#fecaca"/>
+  <text x="152" y="318" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">Security Boundary</text>
+  <text x="152" y="335" text-anchor="middle" font-size="10.5" fill="#7f1d1d">• No direct SQL connection</text>
+  <text x="152" y="351" text-anchor="middle" font-size="10.5" fill="#7f1d1d">• Never receives DB credentials</text>
+
+  <!-- TIER 2: APPLICATION / SERVICE LAYER -->
+  <rect x="376" y="80" width="368" height="305" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="376" y="80" width="368" height="36" rx="10" fill="#059669"/>
+  <rect x="376" y="106" width="368" height="10" fill="#059669"/>
+  <text x="560" y="103" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">2. Application / Service Layer (Java 25 LTS :8080)</text>
+
+  <rect x="394" y="130" width="332" height="46" rx="7" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="560" y="149" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">ApiServer (Multi-Threaded HTTP/JSON Router)</text>
+  <text x="560" y="166" text-anchor="middle" font-size="10.5" fill="#047857">16-thread pool handles parallel requests &amp; serves web/</text>
+
+  <rect x="394" y="188" width="332" height="74" rx="7" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="560" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">AuthService &amp; PasswordUtil (Security Layer)</text>
+  <text x="560" y="223" text-anchor="middle" font-size="10.2" fill="#78350f">• Auth: PBKDF2-SHA256 (120k iter, salted) + HttpOnly Cookie</text>
+  <text x="560" y="239" text-anchor="middle" font-size="10.2" fill="#78350f">• Server RBAC: OWNER vs MEMBER (403 + Audit Log)</text>
+  <text x="560" y="254" text-anchor="middle" font-size="10.2" fill="#78350f">• Member Privacy: scopes MEMBER views to created_by</text>
+
+  <rect x="394" y="274" width="332" height="94" rx="7" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="560" y="292" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">FinanceService &amp; Db (Business Rules &amp; ACID)</text>
+  <text x="560" y="309" text-anchor="middle" font-size="10.2" fill="#14532d">• Rules: balance ≥ total, immutable POSTED, Wallet Approvals</text>
+  <text x="560" y="325" text-anchor="middle" font-size="10.2" fill="#14532d">• ACID Control: setAutoCommit(false), COMMIT / ROLLBACK</text>
+  <text x="560" y="341" text-anchor="middle" font-size="10.2" fill="#14532d">• Concurrency: SELECT ... FOR UPDATE + PreparedStatements</text>
+  <text x="560" y="357" text-anchor="middle" font-size="9.8" fill="#475569">Config.java loads DB credentials from external .env (excluded from src)</text>
+
+  <!-- TIER 3: DATABASE SERVER -->
+  <rect x="844" y="80" width="248" height="305" rx="10" fill="#ffffff" stroke="#4f46e5" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="844" y="80" width="248" height="36" rx="10" fill="#4338ca"/>
+  <rect x="844" y="106" width="248" height="10" fill="#4338ca"/>
+  <text x="968" y="103" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">3. Database Server (PostgreSQL 17)</text>
+
+  <rect x="860" y="132" width="216" height="76" rx="7" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="968" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#3730a3">afterspent_db (:5432)</text>
+  <text x="968" y="170" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e293b">9 Normalized Tables (3NF)</text>
+  <text x="968" y="187" text-anchor="middle" font-size="10.2" fill="#334155">PK · FK · UNIQUE · CHECK · 12 Indexes</text>
+  <text x="968" y="201" text-anchor="middle" font-size="9.5" fill="#64748b">Incl. accounts &amp; wallet_requests</text>
+
+  <rect x="860" y="220" width="216" height="68" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="968" y="239" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Least-Privilege Role</text>
+  <text x="968" y="255" text-anchor="middle" font-size="10.3" fill="#475569">• Role: afterspent_app</text>
+  <text x="968" y="270" text-anchor="middle" font-size="10.3" fill="#475569">• Append-only audit_logs (no DELETE)</text>
+  <text x="968" y="283" text-anchor="middle" font-size="10" fill="#475569">• No DDL / SUPERUSER rights</text>
+
+  <rect x="860" y="300" width="216" height="66" rx="7" fill="#eef2ff" stroke="#c7d2fe"/>
+  <text x="968" y="319" text-anchor="middle" font-size="11" font-weight="700" fill="#3730a3">DB Engine Enforcement</text>
+  <text x="968" y="336" text-anchor="middle" font-size="10.5" fill="#334155">• Row-level locking (MVCC)</text>
+  <text x="968" y="352" text-anchor="middle" font-size="10.5" fill="#334155">• Atomic WAL COMMIT / ROLLBACK</text>
+
+  <!-- CONNECTOR 1 <-> 2 -->
+  <line x1="276" y1="194" x2="374" y2="194" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="326" y="175" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">HTTP / JSON</text>
+  <text x="326" y="187" text-anchor="middle" font-size="9.5" fill="#475569">+ Session Cookie</text>
+
+  <line x1="376" y1="258" x2="278" y2="258" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="326" y="250" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">JSON Response</text>
+  <text x="326" y="274" text-anchor="middle" font-size="8.6" fill="#475569">200 / 201 / 401 / 403 / 409</text>
+
+  <!-- CONNECTOR 2 <-> 3 -->
+  <line x1="744" y1="194" x2="842" y2="194" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="794" y="175" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">JDBC / TCP</text>
+  <text x="794" y="187" text-anchor="middle" font-size="9.5" fill="#475569">Parameterized SQL</text>
+
+  <line x1="844" y1="258" x2="746" y2="258" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="794" y="250" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">ResultSet / Lock</text>
+  <text x="794" y="274" text-anchor="middle" font-size="9.5" fill="#475569">Commit / Rollback</text>
+
+  <!-- Footer -->
+  <text x="560" y="416" text-anchor="middle" font-size="11" fill="#64748b">All three tiers run cleanly on one demonstration host while maintaining distinct architectural and security boundaries.</text>
+</svg>

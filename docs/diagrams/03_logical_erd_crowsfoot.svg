@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 900" width="1320" height="900" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <filter id="sh" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1320" height="900" fill="#f8fafc" rx="12"/>
+  <text x="660" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">AfterSpent — Logical ERD (Crow's Foot Notation, Normalized to 3NF · 9 Relations)</text>
+  <text x="660" y="54" text-anchor="middle" font-size="12" fill="#64748b">Relations, attributes, PK/FK/UK keys, required (req) vs optional (opt), 1:1 ACCOUNT profile, WALLET_REQUEST workflow, and associative VOUCHER_ITEM</text>
+
+  <!-- 1. ACCOUNT (Top-Left: x=26, y=88, w=248, h=198) -->
+  <g filter="url(#sh)">
+    <rect x="26" y="88" width="248" height="198" rx="8" fill="#fff" stroke="#d96c88" stroke-width="1.8"/>
+    <rect x="26" y="88" width="248" height="28" rx="8" fill="#d96c88"/>
+    <rect x="26" y="106" width="248" height="10" fill="#d96c88"/>
+    <text x="150" y="107" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">ACCOUNT</text>
+    <text x="38" y="134" font-size="11" font-weight="700" fill="#0f172a">PK  account_id</text><text x="262" y="134" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <line x1="26" y1="141" x2="274" y2="141" stroke="#e2e8f0"/>
+    <text x="38" y="158" font-size="11" font-weight="600" fill="#be5471">FK,UK user_id</text><text x="262" y="158" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="38" y="176" font-size="11" fill="#1e293b">      display_name</text><text x="262" y="176" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="38" y="194" font-size="11" fill="#1e293b">      avatar_key</text><text x="262" y="194" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="38" y="212" font-size="11" fill="#1e293b">      custom_avatar_path</text><text x="262" y="212" text-anchor="end" font-size="10" fill="#94a3b8">opt</text>
+    <text x="38" y="230" font-size="11" fill="#1e293b">      show_on_login</text><text x="262" y="230" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="38" y="248" font-size="11" fill="#1e293b">      account_status</text><text x="262" y="248" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="38" y="266" font-size="11" fill="#1e293b">      updated_at</text><text x="262" y="266" text-anchor="end" font-size="10" fill="#64748b">req</text>
+  </g>
+
+  <!-- 2. USER (Mid-Left: x=26, y=344, w=248, h=192) -->
+  <g filter="url(#sh)">
+    <rect x="26" y="344" width="248" height="192" rx="8" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+    <rect x="26" y="344" width="248" height="28" rx="8" fill="#0f172a"/>
+    <rect x="26" y="362" width="248" height="10" fill="#0f172a"/>
+    <text x="150" y="363" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">USER</text>
+    <text x="38" y="390" font-size="11" font-weight="700" fill="#0f172a">PK  user_id</text><text x="262" y="390" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <line x1="26" y1="397" x2="274" y2="397" stroke="#e2e8f0"/>
+    <text x="38" y="414" font-size="11" fill="#1e293b">UK  username</text><text x="262" y="414" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="38" y="432" font-size="11" fill="#1e293b">      full_name</text><text x="262" y="432" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="38" y="450" font-size="11" fill="#1e293b">      password_hash</text><text x="262" y="450" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="38" y="468" font-size="11" fill="#1e293b">      role (OWNER|MEMBER)</text><text x="262" y="468" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="38" y="486" font-size="11" fill="#1e293b">      is_active</text><text x="262" y="486" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="38" y="504" font-size="11" fill="#1e293b">      created_at</text><text x="262" y="504" text-anchor="end" font-size="10" fill="#64748b">req</text>
+  </g>
+
+  <!-- 3. AUDIT_LOG (Bottom-Left: x=26, y=600, w=248, h=192) -->
+  <g filter="url(#sh)">
+    <rect x="26" y="600" width="248" height="192" rx="8" fill="#fff" stroke="#4338ca" stroke-width="1.8"/>
+    <rect x="26" y="600" width="248" height="28" rx="8" fill="#4338ca"/>
+    <rect x="26" y="618" width="248" height="10" fill="#4338ca"/>
+    <text x="150" y="619" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">AUDIT_LOG</text>
+    <text x="38" y="646" font-size="11" font-weight="700" fill="#0f172a">PK  audit_id</text><text x="262" y="646" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <line x1="26" y1="653" x2="274" y2="653" stroke="#e2e8f0"/>
+    <text x="38" y="670" font-size="11" font-weight="600" fill="#4338ca">FK  user_id</text><text x="262" y="670" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="38" y="688" font-size="11" fill="#1e293b">      action_type</text><text x="262" y="688" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="38" y="706" font-size="11" fill="#1e293b">      entity_name</text><text x="262" y="706" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="38" y="724" font-size="11" fill="#1e293b">      entity_id</text><text x="262" y="724" text-anchor="end" font-size="10" fill="#94a3b8">opt</text>
+    <text x="38" y="742" font-size="11" fill="#1e293b">      details</text><text x="262" y="742" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="38" y="760" font-size="11" fill="#1e293b">      created_at</text><text x="262" y="760" text-anchor="end" font-size="10" fill="#64748b">req</text>
+  </g>
+
+  <!-- 4. WALLET (Center Top: x=376, y=102, w=248, h=242) -->
+  <g filter="url(#sh)">
+    <rect x="376" y="102" width="248" height="242" rx="8" fill="#fff" stroke="#059669" stroke-width="1.8"/>
+    <rect x="376" y="102" width="248" height="28" rx="8" fill="#059669"/>
+    <rect x="376" y="120" width="248" height="10" fill="#059669"/>
+    <text x="500" y="121" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">WALLET</text>
+    <text x="388" y="148" font-size="11" font-weight="700" fill="#0f172a">PK  wallet_id</text><text x="612" y="148" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <line x1="376" y1="155" x2="624" y2="155" stroke="#e2e8f0"/>
+    <text x="388" y="172" font-size="11" fill="#1e293b">UK  wallet_code</text><text x="612" y="172" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="388" y="190" font-size="11" fill="#1e293b">      wallet_name</text><text x="612" y="190" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="388" y="208" font-size="11" fill="#1e293b">      wallet_type</text><text x="612" y="208" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="388" y="226" font-size="11" fill="#1e293b">      balance</text><text x="612" y="226" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="388" y="244" font-size="11" fill="#1e293b">      low_balance_threshold</text><text x="612" y="244" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="388" y="262" font-size="11" fill="#1e293b">      is_active</text><text x="612" y="262" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="388" y="280" font-size="11" font-weight="600" fill="#059669">FK  created_by</text><text x="612" y="280" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="388" y="298" font-size="11" fill="#1e293b">      created_at</text><text x="612" y="298" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="388" y="316" font-size="11" fill="#1e293b">      updated_at</text><text x="612" y="316" text-anchor="end" font-size="10" fill="#64748b">req</text>
+  </g>
+
+  <!-- 5. WALLET_TOPUP (Mid-Right Top: x=724, y=102, w=230, h=202) -->
+  <g filter="url(#sh)">
+    <rect x="724" y="102" width="230" height="202" rx="8" fill="#fff" stroke="#0284c7" stroke-width="1.8"/>
+    <rect x="724" y="102" width="230" height="28" rx="8" fill="#0284c7"/>
+    <rect x="724" y="120" width="230" height="10" fill="#0284c7"/>
+    <text x="839" y="121" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">WALLET_TOPUP</text>
+    <text x="736" y="148" font-size="11" font-weight="700" fill="#0f172a">PK  topup_id</text><text x="942" y="148" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <line x1="724" y1="155" x2="954" y2="155" stroke="#e2e8f0"/>
+    <text x="736" y="172" font-size="11" font-weight="600" fill="#0284c7">FK  wallet_id</text><text x="942" y="172" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="736" y="190" font-size="11" font-weight="600" fill="#0284c7">FK  created_by</text><text x="942" y="190" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="736" y="208" font-size="11" fill="#1e293b">      source_name</text><text x="942" y="208" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="736" y="226" font-size="11" fill="#1e293b">      amount</text><text x="942" y="226" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="736" y="244" font-size="11" fill="#1e293b">      topup_date</text><text x="942" y="244" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="736" y="262" font-size="11" fill="#1e293b">      notes</text><text x="942" y="262" text-anchor="end" font-size="10" fill="#94a3b8">opt</text>
+    <text x="736" y="280" font-size="11" fill="#1e293b">      created_at</text><text x="942" y="280" text-anchor="end" font-size="10" fill="#64748b">req</text>
+  </g>
+
+  <!-- 6. WALLET_REQUEST (Far-Right Top: x=1018, y=102, w=274, h=284) -->
+  <g filter="url(#sh)">
+    <rect x="1018" y="102" width="274" height="284" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="1.8"/>
+    <rect x="1018" y="102" width="274" height="28" rx="8" fill="#7c3aed"/>
+    <rect x="1018" y="120" width="274" height="10" fill="#7c3aed"/>
+    <text x="1155" y="121" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">WALLET_REQUEST</text>
+    <text x="1030" y="147" font-size="10.8" font-weight="700" fill="#0f172a">PK  request_id</text><text x="1280" y="147" text-anchor="end" font-size="9.8" fill="#64748b">req</text>
+    <line x1="1018" y1="154" x2="1292" y2="154" stroke="#e2e8f0"/>
+    <text x="1030" y="170" font-size="10.8" font-weight="600" fill="#7c3aed">FK  requested_by</text><text x="1280" y="170" text-anchor="end" font-size="9.8" fill="#64748b">req</text>
+    <text x="1030" y="186" font-size="10.8" fill="#1e293b">      wallet_code / wallet_name</text><text x="1280" y="186" text-anchor="end" font-size="9.8" fill="#64748b">req</text>
+    <text x="1030" y="202" font-size="10.8" fill="#1e293b">      wallet_type</text><text x="1280" y="202" text-anchor="end" font-size="9.8" fill="#64748b">req</text>
+    <text x="1030" y="218" font-size="10.8" fill="#1e293b">      initial_balance</text><text x="1280" y="218" text-anchor="end" font-size="9.8" fill="#64748b">req</text>
+    <text x="1030" y="234" font-size="10.8" fill="#1e293b">      low_balance_threshold</text><text x="1280" y="234" text-anchor="end" font-size="9.8" fill="#64748b">req</text>
+    <text x="1030" y="250" font-size="10.8" fill="#1e293b">      reason</text><text x="1280" y="250" text-anchor="end" font-size="9.8" fill="#64748b">req</text>
+    <text x="1030" y="266" font-size="10.8" fill="#1e293b">      status (PENDING|APPR|REJ)</text><text x="1280" y="266" text-anchor="end" font-size="9.8" fill="#64748b">req</text>
+    <text x="1030" y="282" font-size="10.8" font-weight="600" fill="#7c3aed">FK  reviewed_by</text><text x="1280" y="282" text-anchor="end" font-size="9.8" fill="#94a3b8">opt</text>
+    <text x="1030" y="298" font-size="10.8" fill="#1e293b">      review_notes</text><text x="1280" y="298" text-anchor="end" font-size="9.8" fill="#94a3b8">opt</text>
+    <text x="1030" y="314" font-size="10.8" fill="#1e293b">      reviewed_at</text><text x="1280" y="314" text-anchor="end" font-size="9.8" fill="#94a3b8">opt</text>
+    <text x="1030" y="330" font-size="10.8" font-weight="600" fill="#059669">FK  created_wallet_id</text><text x="1280" y="330" text-anchor="end" font-size="9.8" fill="#94a3b8">opt</text>
+    <text x="1030" y="346" font-size="10.8" fill="#1e293b">      created_at</text><text x="1280" y="346" text-anchor="end" font-size="9.8" fill="#64748b">req</text>
+  </g>
+
+  <!-- 7. EXPENSE_VOUCHER (Center Bottom: x=376, y=432, w=248, h=262) -->
+  <g filter="url(#sh)">
+    <rect x="376" y="432" width="248" height="262" rx="8" fill="#fff" stroke="#059669" stroke-width="1.8"/>
+    <rect x="376" y="432" width="248" height="28" rx="8" fill="#059669"/>
+    <rect x="376" y="450" width="248" height="10" fill="#059669"/>
+    <text x="500" y="451" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">EXPENSE_VOUCHER</text>
+    <text x="388" y="478" font-size="11" font-weight="700" fill="#0f172a">PK  voucher_id</text><text x="612" y="478" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <line x1="376" y1="485" x2="624" y2="485" stroke="#e2e8f0"/>
+    <text x="388" y="502" font-size="11" fill="#1e293b">UK  voucher_no</text><text x="612" y="502" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="388" y="520" font-size="11" font-weight="600" fill="#059669">FK  wallet_id</text><text x="612" y="520" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="388" y="538" font-size="11" font-weight="600" fill="#059669">FK  created_by</text><text x="612" y="538" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="388" y="556" font-size="11" fill="#1e293b">      merchant_name</text><text x="612" y="556" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="388" y="574" font-size="11" fill="#1e293b">      expense_date</text><text x="612" y="574" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="388" y="592" font-size="11" fill="#1e293b">      status (DRAFT|POSTED)</text><text x="612" y="592" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="388" y="610" font-size="11" fill="#1e293b">      total_amount*</text><text x="612" y="610" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="388" y="628" font-size="11" fill="#1e293b">      notes</text><text x="612" y="628" text-anchor="end" font-size="10" fill="#94a3b8">opt</text>
+    <text x="388" y="646" font-size="11" fill="#1e293b">      posted_at</text><text x="612" y="646" text-anchor="end" font-size="10" fill="#94a3b8">opt</text>
+    <text x="388" y="664" font-size="11" fill="#1e293b">      created_at</text><text x="612" y="664" text-anchor="end" font-size="10" fill="#64748b">req</text>
+  </g>
+
+  <!-- 8. VOUCHER_ITEM (Mid-Right Bottom: x=724, y=462, w=230, h=180) -->
+  <g filter="url(#sh)">
+    <rect x="724" y="462" width="230" height="180" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <rect x="724" y="462" width="230" height="32" rx="8" fill="#d97706"/>
+    <rect x="724" y="484" width="230" height="10" fill="#d97706"/>
+    <text x="839" y="479" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">VOUCHER_ITEM</text>
+    <text x="839" y="491" text-anchor="middle" font-size="9.5" fill="#fef3c7">(Associative Entity — resolves M:N)</text>
+    <text x="736" y="512" font-size="11" font-weight="700" fill="#0f172a">PK  item_id</text><text x="942" y="512" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <line x1="724" y1="519" x2="954" y2="519" stroke="#fde68a"/>
+    <text x="736" y="536" font-size="11" font-weight="600" fill="#b45309">FK  voucher_id</text><text x="942" y="536" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="736" y="554" font-size="11" font-weight="600" fill="#b45309">FK  category_id</text><text x="942" y="554" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="736" y="572" font-size="11" fill="#1e293b">      item_description</text><text x="942" y="572" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="736" y="590" font-size="11" fill="#1e293b">      quantity</text><text x="942" y="590" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="736" y="608" font-size="11" fill="#1e293b">      unit_price</text><text x="942" y="608" text-anchor="end" font-size="10" fill="#64748b">req</text>
+  </g>
+
+  <!-- 9. CATEGORY (Far-Right Bottom: x=1044, y=462, w=248, h=180) -->
+  <g filter="url(#sh)">
+    <rect x="1044" y="462" width="248" height="180" rx="8" fill="#fff" stroke="#d97706" stroke-width="1.8"/>
+    <rect x="1044" y="462" width="248" height="28" rx="8" fill="#b45309"/>
+    <rect x="1044" y="480" width="248" height="10" fill="#b45309"/>
+    <text x="1168" y="481" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">CATEGORY</text>
+    <text x="1056" y="508" font-size="11" font-weight="700" fill="#0f172a">PK  category_id</text><text x="1280" y="508" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <line x1="1044" y1="515" x2="1292" y2="515" stroke="#e2e8f0"/>
+    <text x="1056" y="532" font-size="11" fill="#1e293b">UK  category_code</text><text x="1280" y="532" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="1056" y="550" font-size="11" fill="#1e293b">UK  category_name</text><text x="1280" y="550" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="1056" y="568" font-size="11" fill="#1e293b">      monthly_budget</text><text x="1280" y="568" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="1056" y="586" font-size="11" fill="#1e293b">      is_active</text><text x="1280" y="586" text-anchor="end" font-size="10" fill="#64748b">req</text>
+    <text x="1056" y="604" font-size="11" fill="#1e293b">      created_at</text><text x="1280" y="604" text-anchor="end" font-size="10" fill="#64748b">req</text>
+  </g>
+
+  <!-- ==================== CONNECTORS ==================== -->
+  <!-- USER || to || ACCOUNT (1:1) -->
+  <line x1="150" y1="344" x2="150" y2="286" stroke="#d96c88" stroke-width="2.2"/>
+  <line x1="142" y1="333" x2="158" y2="333" stroke="#d96c88" stroke-width="2"/>
+  <line x1="142" y1="327" x2="158" y2="327" stroke="#d96c88" stroke-width="2"/>
+  <line x1="142" y1="297" x2="158" y2="297" stroke="#d96c88" stroke-width="2"/>
+  <line x1="142" y1="303" x2="158" y2="303" stroke="#d96c88" stroke-width="2"/>
+  <text x="198" y="319" text-anchor="middle" font-size="10" font-weight="700" fill="#be5471">owns (1:1)</text>
+
+  <!-- USER || to o< WALLET -->
+  <polyline points="274,394 326,394 326,222 376,222" fill="none" stroke="#334155" stroke-width="2"/>
+  <line x1="285" y1="386" x2="285" y2="402" stroke="#334155" stroke-width="2"/>
+  <line x1="291" y1="386" x2="291" y2="402" stroke="#334155" stroke-width="2"/>
+  <circle cx="354" cy="222" r="4.5" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <line x1="362" y1="222" x2="376" y2="214" stroke="#334155" stroke-width="2"/>
+  <line x1="362" y1="222" x2="376" y2="230" stroke="#334155" stroke-width="2"/>
+  <text x="342" y="305" text-anchor="middle" font-size="10" font-weight="600" fill="#334155" transform="rotate(-90 342 305)">creates</text>
+
+  <!-- USER || to o< EXPENSE_VOUCHER -->
+  <polyline points="274,476 326,476 326,538 376,538" fill="none" stroke="#334155" stroke-width="2"/>
+  <line x1="285" y1="468" x2="285" y2="484" stroke="#334155" stroke-width="2"/>
+  <line x1="291" y1="468" x2="291" y2="484" stroke="#334155" stroke-width="2"/>
+  <circle cx="354" cy="538" r="4.5" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <line x1="362" y1="538" x2="376" y2="530" stroke="#334155" stroke-width="2"/>
+  <line x1="362" y1="538" x2="376" y2="546" stroke="#334155" stroke-width="2"/>
+  <text x="326" y="514" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">records</text>
+
+  <!-- USER || to o< AUDIT_LOG -->
+  <line x1="150" y1="536" x2="150" y2="600" stroke="#334155" stroke-width="2"/>
+  <line x1="142" y1="547" x2="158" y2="547" stroke="#334155" stroke-width="2"/>
+  <line x1="142" y1="553" x2="158" y2="553" stroke="#334155" stroke-width="2"/>
+  <circle cx="150" cy="578" r="4.5" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <line x1="150" y1="586" x2="142" y2="600" stroke="#334155" stroke-width="2"/>
+  <line x1="150" y1="586" x2="158" y2="600" stroke="#334155" stroke-width="2"/>
+  <text x="196" y="572" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">generates</text>
+
+  <!-- USER || to o< WALLET_TOPUP & WALLET_REQUEST (shared top bus at y=74) -->
+  <polyline points="274,368 308,368 308,74 1155,74 1155,102" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <!-- Branch down into WALLET_TOPUP -->
+  <line x1="839" y1="74" x2="839" y2="102" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <circle cx="839" cy="88" r="3.5" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="839" y1="93" x2="833" y2="102" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="839" y1="93" x2="845" y2="102" stroke="#64748b" stroke-width="1.6"/>
+  <text x="720" y="69" text-anchor="middle" font-size="10" fill="#475569">deposits (1 : 0..N)</text>
+  <!-- End into WALLET_REQUEST -->
+  <circle cx="1155" cy="88" r="3.5" fill="#f8fafc" stroke="#7c3aed" stroke-width="1.6"/>
+  <line x1="1155" y1="93" x2="1149" y2="102" stroke="#7c3aed" stroke-width="1.6"/>
+  <line x1="1155" y1="93" x2="1161" y2="102" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="1030" y="69" text-anchor="middle" font-size="10" font-weight="600" fill="#6d28d9">submits / reviews (1 : 0..N)</text>
+
+  <!-- WALLET || to o< WALLET_TOPUP -->
+  <line x1="624" y1="188" x2="724" y2="188" stroke="#334155" stroke-width="2"/>
+  <line x1="635" y1="180" x2="635" y2="196" stroke="#334155" stroke-width="2"/>
+  <line x1="641" y1="180" x2="641" y2="196" stroke="#334155" stroke-width="2"/>
+  <circle cx="702" cy="188" r="4.5" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <line x1="710" y1="188" x2="724" y2="180" stroke="#334155" stroke-width="2"/>
+  <line x1="710" y1="188" x2="724" y2="196" stroke="#334155" stroke-width="2"/>
+  <text x="674" y="177" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">receives</text>
+
+  <!-- WALLET o| to o< WALLET_REQUEST (clean horizontal lane below WALLET_TOPUP at y=326) -->
+  <line x1="624" y1="326" x2="1018" y2="326" stroke="#7c3aed" stroke-width="2"/>
+  <line x1="635" y1="318" x2="635" y2="334" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="645" cy="326" r="4.2" fill="#f8fafc" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="996" cy="326" r="4.5" fill="#f8fafc" stroke="#7c3aed" stroke-width="2"/>
+  <line x1="1004" y1="326" x2="1018" y2="318" stroke="#7c3aed" stroke-width="2"/>
+  <line x1="1004" y1="326" x2="1018" y2="334" stroke="#7c3aed" stroke-width="2"/>
+  <text x="839" y="343" text-anchor="middle" font-size="10" font-weight="600" fill="#6d28d9">provisions created_wallet_id (0..1 : 0..N)</text>
+
+  <!-- WALLET || to o< EXPENSE_VOUCHER -->
+  <line x1="500" y1="344" x2="500" y2="432" stroke="#334155" stroke-width="2"/>
+  <line x1="492" y1="355" x2="508" y2="355" stroke="#334155" stroke-width="2"/>
+  <line x1="492" y1="361" x2="508" y2="361" stroke="#334155" stroke-width="2"/>
+  <circle cx="500" cy="410" r="4.5" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <line x1="500" y1="418" x2="492" y2="432" stroke="#334155" stroke-width="2"/>
+  <line x1="500" y1="418" x2="508" y2="432" stroke="#334155" stroke-width="2"/>
+  <text x="534" y="394" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">funds</text>
+
+  <!-- EXPENSE_VOUCHER || to |< VOUCHER_ITEM -->
+  <line x1="624" y1="544" x2="724" y2="544" stroke="#b45309" stroke-width="2"/>
+  <line x1="635" y1="536" x2="635" y2="552" stroke="#b45309" stroke-width="2"/>
+  <line x1="641" y1="536" x2="641" y2="552" stroke="#b45309" stroke-width="2"/>
+  <line x1="706" y1="536" x2="706" y2="552" stroke="#b45309" stroke-width="2"/>
+  <line x1="710" y1="544" x2="724" y2="536" stroke="#b45309" stroke-width="2"/>
+  <line x1="710" y1="544" x2="724" y2="552" stroke="#b45309" stroke-width="2"/>
+  <text x="674" y="532" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">contains</text>
+  <text x="674" y="562" text-anchor="middle" font-size="9.5" fill="#92400e">1 : 1..N</text>
+
+  <!-- CATEGORY || to o< VOUCHER_ITEM -->
+  <line x1="1044" y1="544" x2="954" y2="544" stroke="#b45309" stroke-width="2"/>
+  <line x1="1033" y1="536" x2="1033" y2="552" stroke="#b45309" stroke-width="2"/>
+  <line x1="1027" y1="536" x2="1027" y2="552" stroke="#b45309" stroke-width="2"/>
+  <circle cx="976" cy="544" r="4.5" fill="#f8fafc" stroke="#b45309" stroke-width="2"/>
+  <line x1="968" y1="544" x2="954" y2="536" stroke="#b45309" stroke-width="2"/>
+  <line x1="968" y1="544" x2="954" y2="552" stroke="#b45309" stroke-width="2"/>
+  <text x="999" y="532" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">classifies</text>
+  <text x="999" y="562" text-anchor="middle" font-size="9.5" fill="#92400e">1 : 0..N</text>
+
+  <!-- FOOTER -->
+  <rect x="26" y="818" width="1266" height="62" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="44" y="841" font-size="11" font-weight="700" fill="#0f172a">3NF Normalization &amp; Legend (9 Normalized Relations):</text>
+  <text x="342" y="841" font-size="10.5" fill="#334155">PK = Primary Key · FK = Foreign Key · UK = Unique · req/opt = Required/Optional · || (1..1) · o| (0..1) · o&lt; (0..N) · |&lt; (1..N).</text>
+  <text x="44" y="863" font-size="10.5" fill="#475569">ACCOUNT (login/profile) and WALLET_REQUEST (pending approval workflow) stay cleanly separated in 3NF. *total_amount on EXPENSE_VOUCHER is a documented ACID snapshot exception.</text>
+</svg>

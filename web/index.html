@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AfterSpent — Personal &amp; Shared Finance Diary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Schoolbell&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Tiny hidden SVG displacement filter to give sketchy borders organic hand-drawn brush edges -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs>
+      <filter id="sketchy-edge" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- NETFLIX-STYLE LOGIN & PROFILE PICKER VIEW (Always Baby Pink & White!) -->
+  <div id="loginView" class="login-shell">
+    <div class="netflix-login-wrap">
+      <div class="login-hero-head">
+        <img src="/assets/sparkles.svg" alt="" class="login-sparkles">
+        <h1 class="serif-title login-brand-title">A f t e r S p e n t</h1>
+        <p class="muted">Who's tracking their PHP spendings today? ♡</p>
+      </div>
+
+      <!-- STEP 1: NETFLIX-STYLE PROFILE CARDS -->
+      <div id="profilePickerPane">
+        <div id="profileCardsGrid" class="profile-cards-grid"></div>
+        <div class="login-hint centered-hint">
+          Click your saved profile above to sign in, or click <strong>+ Manual Login</strong>.<br>
+          Sample Accounts: <code>owner</code> / <code>OwnerPass123!</code> (Mom / Admin) · <code>member</code> / <code>MemberPass123!</code> (Family Member)
+        </div>
+      </div>
+
+      <!-- STEP 2: PASSWORD + CHARACTER PICKER CARD -->
+      <div id="loginFormPane" class="login-card hidden">
+        <div class="login-card-top-bar">
+          <button type="button" id="backToProfilesBtn" class="btn btn-sm btn-ghost">← All Profiles</button>
+          <span id="selectedProfileBadge" class="pill pill-owner">SIGN IN</span>
+        </div>
+
+        <div class="selected-avatar-preview">
+          <img id="loginPreviewAvatar" src="/assets/cats/cat-nerd.png" alt="Selected character" class="login-mascot">
+          <div id="loginPreviewName" class="serif-title selected-name">Sign In</div>
+        </div>
+
+        <form id="loginForm" class="stack-md">
+          <div class="field">
+            <label for="loginUsername">Username</label>
+            <input id="loginUsername" name="username" type="text" autocomplete="username" placeholder="e.g. owner or member" required>
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          </div>
+
+          <div class="field">
+            <label>Choose Your Character &amp; Dashboard Theme</label>
+            <div class="char-picker-grid char-picker-6" id="loginCharPicker">
+              <button type="button" class="char-option active" data-char="nerd" title="Sunny Yellow Sketch Theme">
+                <img src="/assets/cats/cat-nerd.png" alt="Nerd Cat"><span>Nerd Cat</span>
+              </button>
+              <button type="button" class="char-option" data-char="pizza" title="Pepperoni Red & Crust Theme">
+                <img src="/assets/cats/cat-pizza.png" alt="Pizza Cat"><span>Pizza Cat</span>
+              </button>
+              <button type="button" class="char-option" data-char="suncat" title="Tangerine Sunshine Theme">
+                <img src="/assets/cats/cat-sun.png" alt="Sun Cat"><span>Sun Cat</span>
+              </button>
+              <button type="button" class="char-option" data-char="ghost" title="Pastel Lavender Ghost Theme">
+                <img src="/assets/cats/cat-ghost.png" alt="Ghost Cat"><span>Ghost Cat</span>
+              </button>
+              <button type="button" class="char-option" data-char="eepy" title="Sleepy Sky Blue Theme">
+                <img src="/assets/cats/cat-eepy.png" alt="Eepy Cat"><span>Eepy Cat</span>
+              </button>
+              <button type="button" class="char-option" data-char="dum" title="Aqua & Sticky-Note Theme">
+                <img src="/assets/cats/cat-dum.png" alt="Dum Cat"><span>Dum Cat</span>
+              </button>
+            </div>
+            <span class="muted" style="font-size:11.5px;">Each cat changes your dashboard colors once signed in! Upload custom stickers inside <strong>My Profile</strong>.</span>
+          </div>
+
+          <label class="checkbox-row compact">
+            <input type="checkbox" id="loginRememberProfile" checked>
+            <span>Save my profile card on this login screen</span>
+          </label>
+
+          <div id="loginError" class="alert alert-error hidden"></div>
+          <button type="submit" class="btn btn-primary btn-block">Sign In ♡</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL (Figma Scrapbook Layout + Dynamic Character Theme!) -->
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-watercolor-bg" aria-hidden="true"></div>
+      <div class="sidebar-edge-stroke" aria-hidden="true"></div>
+
+      <!-- Figma Brand Logo: Cat + Wordmark + PHP Finance Diary -->
+      <div class="sidebar-brand">
+        <img src="/assets/figma/logo-cat.png" alt="AfterSpent Cat" class="brand-cat-img">
+        <div class="brand-wordmark-col">
+          <img src="/assets/figma/logo-afterspent.png" alt="AfterSpent" class="brand-wordmark-img">
+          <div class="brand-sub hand-font">PHP Finance Diary</div>
+        </div>
+      </div>
+
+      <!-- Figma Tilted Polaroid Profile Card with Red Pin & Yellow Crown -->
+      <div class="polaroid-section">
+        <div class="polaroid-stage">
+          <img src="/assets/figma/red-pin.png" alt="" class="polaroid-pin">
+          <img src="/assets/figma/yellow-crown.png" alt="" class="polaroid-crown">
+          <div class="polaroid-card">
+            <img id="sidebarMascotMini" src="/assets/cats/cat-nerd.png" alt="My Character" class="polaroid-avatar">
+          </div>
+        </div>
+        <div id="userFullName" class="polaroid-name hand-font">[Name]</div>
+        <div class="user-meta">
+          <span id="userUsername">@user</span> · <span id="userRoleBadge" class="pill pill-owner">OWNER</span>
+        </div>
+      </div>
+
+      <div class="sidebar-divider" aria-hidden="true"></div>
+
+      <!-- Figma Sidebar Nav with Cute Doodle Icons & Hand-Drawn Active Oval -->
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-view="dashboard">
+          <img src="/assets/figma/nav-dashboard.png" alt="" class="nav-doodle-icon">
+          <span>Dashboard &amp; Calendar</span>
+        </button>
+        <button class="nav-item" data-view="search">
+          <img src="/assets/figma/nav-search.png" alt="" class="nav-doodle-icon">
+          <span>Search &amp; Filter</span>
+        </button>
+        <button class="nav-item" data-view="vouchers">
+          <img src="/assets/figma/nav-vouchers.png" alt="" class="nav-doodle-icon">
+          <span>Expense Vouchers</span>
+        </button>
+        <button class="nav-item" data-view="wallets">
+          <img src="/assets/figma/nav-wallets.png" alt="" class="nav-doodle-icon">
+          <span>Wallets</span>
+        </button>
+        <button class="nav-item" data-view="categories">
+          <img src="/assets/figma/nav-categories.png" alt="" class="nav-doodle-icon">
+          <span>Category &amp; Budgets</span>
+        </button>
+        <button class="nav-item owner-only" data-view="reports">
+          <span class="nav-emoji-icon">✧</span>
+          <span>Financial Reports</span>
+        </button>
+        <button class="nav-item owner-only" data-view="users">
+          <span class="nav-emoji-icon">♡</span>
+          <span>Accounts &amp; Users</span>
+        </button>
+        <button class="nav-item owner-only" data-view="audit">
+          <span class="nav-emoji-icon">⊹</span>
+          <span>Audit Log</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-row">
+          <button id="openProfileSettingsBtn" class="btn btn-secondary btn-sm">My Profile</button>
+          <button id="logoutBtn" class="btn btn-ghost btn-sm">Switch / Out</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <!-- FIGMA TOPBAR WITH HAND-DRAWN BORDER, CATS & SKETCHY SEARCH BAR -->
+      <header class="topbar sketch-box">
+        <div class="topbar-left">
+          <img src="/assets/figma/topbar-cat-left.png" alt="" class="topbar-cat-left">
+          <div>
+            <h2 id="pageTitle" class="hand-font">AfterSpent Dashboard</h2>
+            <p id="pageSubtitle" class="note-font topbar-sub">Your cozy PHP wallet overview &amp; interactive spending calendar</p>
+          </div>
+        </div>
+
+        <form id="quickSearchForm" class="quick-search-bar">
+          <div class="search-pill-wrap">
+            <svg class="sketch-pill-svg" viewBox="0 0 420 46" preserveAspectRatio="none" aria-hidden="true">
+              <rect x="4" y="5" width="412" height="36" rx="18" fill="#ffffff" stroke="currentColor" stroke-width="2.8" stroke-opacity="0.9" vector-effect="non-scaling-stroke" filter="url(#sketchy-edge)"/>
+            </svg>
+            <input id="quickSearchInput" type="search" placeholder="Search spending (e.g. Jollibee, Coffee)...">
+          </div>
+          <button type="submit" class="sketch-search-btn note-font"><span>Search</span></button>
+        </form>
+
+        <img id="topbarMascotMini" src="/assets/figma/topbar-cat-right.png" alt="" class="topbar-cat-right">
+        <div id="toast" class="toast hidden"></div>
+      </header>
+
+      <section id="accessDeniedBanner" class="card sketch-box hidden">
+        <div class="alert alert-error">
+          <strong>403 Access Denied (Server-Enforced RBAC):</strong>
+          <span id="accessDeniedMsg">You do not have permission to access this resource.</span>
+        </div>
+      </section>
+
+      <!-- MY PROFILE & PINTEREST STICKER MODAL -->
+      <div id="profileModal" class="modal-backdrop hidden">
+        <div class="modal-card">
+          <div class="card-head">
+            <h3 class="hand-font">My Profile &amp; Character</h3>
+            <button type="button" id="closeProfileModalBtn" class="btn btn-sm btn-ghost">Close</button>
+          </div>
+
+          <div class="profile-modal-preview">
+            <img id="profileModalImg" src="/assets/cats/cat-nerd.png" alt="Avatar" class="profile-modal-avatar">
+            <div>
+              <strong id="profileModalUser">@user</strong>
+              <p class="muted">Pick a cat character (changes your theme!) or upload a custom picture.</p>
+              <label class="btn btn-primary btn-sm upload-btn-label">
+                + Upload Custom Picture
+                <input id="avatarFileInput" type="file" accept="image/png,image/jpeg,image/gif,image/webp" class="hidden">
+              </label>
+            </div>
+          </div>
+
+          <form id="profileSettingsForm" class="stack-md">
+            <div class="field">
+              <label>Profile Display Name</label>
+              <input id="profDisplayName" type="text" required>
+            </div>
+
+            <div class="field">
+              <label>Or Select a Cat Theme</label>
+              <div class="char-picker-grid char-picker-6" id="profileCharPicker">
+                <button type="button" class="char-option" data-char="nerd"><img src="/assets/cats/cat-nerd.png" alt="Nerd Cat"><span>Nerd Cat</span></button>
+                <button type="button" class="char-option" data-char="pizza"><img src="/assets/cats/cat-pizza.png" alt="Pizza Cat"><span>Pizza Cat</span></button>
+                <button type="button" class="char-option" data-char="suncat"><img src="/assets/cats/cat-sun.png" alt="Sun Cat"><span>Sun Cat</span></button>
+                <button type="button" class="char-option" data-char="ghost"><img src="/assets/cats/cat-ghost.png" alt="Ghost Cat"><span>Ghost Cat</span></button>
+                <button type="button" class="char-option" data-char="eepy"><img src="/assets/cats/cat-eepy.png" alt="Eepy Cat"><span>Eepy Cat</span></button>
+                <button type="button" class="char-option" data-char="dum"><img src="/assets/cats/cat-dum.png" alt="Dum Cat"><span>Dum Cat</span></button>
+              </div>
+            </div>
+
+            <label class="checkbox-row compact">
+              <input type="checkbox" id="profShowOnLogin">
+              <span>Show my profile card on the Netflix-style login screen</span>
+            </label>
+
+            <div class="action-row" style="justify-content:space-between;align-items:center;">
+              <button type="button" id="deleteMyAccountBtn" class="btn btn-danger btn-sm">Delete My Account</button>
+              <button type="submit" class="btn btn-primary">Save Profile</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- 1. DASHBOARD & INTERACTIVE CALENDAR -->
+      <section id="view-dashboard" class="view-section">
+        <!-- 4 WAVY BLOB KPI CARDS (Pixel-locked SVG cloud outline!) -->
+        <div class="kpi-grid">
+          <div class="kpi-blob-card">
+            <svg class="kpi-blob-svg" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 24 10 Q 52 5 80 10 Q 112 14 146 9 Q 182 5 216 10 Q 252 14 294 10 Q 312 11 312 34 Q 315 62 311 88 Q 311 110 292 111 Q 252 115 214 110 Q 174 106 136 111 Q 96 115 60 110 Q 28 113 14 106 Q 6 92 8 62 Q 5 32 10 16 Q 13 10 24 10 Z"
+                    fill="#ffffff" stroke="currentColor" stroke-width="3.0" stroke-opacity="0.9" stroke-linejoin="round" vector-effect="non-scaling-stroke" filter="url(#sketchy-edge)"/>
+            </svg>
+            <div class="kpi-blob-inner">
+              <div class="kpi-label hand-font">TOTAL ACTIVE BALANCE</div>
+              <div id="kpiTotalBalance" class="kpi-value">₱ 0.00</div>
+              <div id="kpiWalletCount" class="kpi-sub">0 active wallets</div>
+            </div>
+          </div>
+          <div class="kpi-blob-card">
+            <svg class="kpi-blob-svg" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 24 10 Q 52 5 80 10 Q 112 14 146 9 Q 182 5 216 10 Q 252 14 294 10 Q 312 11 312 34 Q 315 62 311 88 Q 311 110 292 111 Q 252 115 214 110 Q 174 106 136 111 Q 96 115 60 110 Q 28 113 14 106 Q 6 92 8 62 Q 5 32 10 16 Q 13 10 24 10 Z"
+                    fill="#ffffff" stroke="currentColor" stroke-width="3.0" stroke-opacity="0.9" stroke-linejoin="round" vector-effect="non-scaling-stroke" filter="url(#sketchy-edge)"/>
+            </svg>
+            <div class="kpi-blob-inner">
+              <div class="kpi-label hand-font">POSTED SPEND (THIS MONTH)</div>
+              <div id="kpiMonthSpent" class="kpi-value">₱ 0.00</div>
+              <div id="kpiMonthCount" class="kpi-sub">0 posted vouchers</div>
+            </div>
+          </div>
+          <div class="kpi-blob-card">
+            <svg class="kpi-blob-svg" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 24 10 Q 52 5 80 10 Q 112 14 146 9 Q 182 5 216 10 Q 252 14 294 10 Q 312 11 312 34 Q 315 62 311 88 Q 311 110 292 111 Q 252 115 214 110 Q 174 106 136 111 Q 96 115 60 110 Q 28 113 14 106 Q 6 92 8 62 Q 5 32 10 16 Q 13 10 24 10 Z"
+                    fill="#ffffff" stroke="currentColor" stroke-width="3.0" stroke-opacity="0.9" stroke-linejoin="round" vector-effect="non-scaling-stroke" filter="url(#sketchy-edge)"/>
+            </svg>
+            <div class="kpi-blob-inner">
+              <div class="kpi-label hand-font">DRAFT VOUCHERS</div>
+              <div id="kpiDraftCount" class="kpi-value">0</div>
+              <div id="kpiDraftSub" class="kpi-sub">Excluded from totals &amp; reports</div>
+            </div>
+          </div>
+          <div class="kpi-blob-card">
+            <svg class="kpi-blob-svg" viewBox="0 0 320 120" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M 24 10 Q 52 5 80 10 Q 112 14 146 9 Q 182 5 216 10 Q 252 14 294 10 Q 312 11 312 34 Q 315 62 311 88 Q 311 110 292 111 Q 252 115 214 110 Q 174 106 136 111 Q 96 115 60 110 Q 28 113 14 106 Q 6 92 8 62 Q 5 32 10 16 Q 13 10 24 10 Z"
+                    fill="#ffffff" stroke="currentColor" stroke-width="3.0" stroke-opacity="0.9" stroke-linejoin="round" vector-effect="non-scaling-stroke" filter="url(#sketchy-edge)"/>
+            </svg>
+            <div class="kpi-blob-inner">
+              <div class="kpi-label hand-font">LOW BALANCE ALERTS</div>
+              <div id="kpiLowCount" class="kpi-value">0</div>
+              <div id="kpiLowSub" class="kpi-sub">At or below alert threshold</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-COLUMN FIGMA HERO: CALENDAR | SPENDING SUMMARY | MASCOT FRAME + SPEECH BUBBLE -->
+        <div class="homelife-grid">
+          <!-- LEFT BOX: INTERACTIVE CALENDAR + FLIP CLOCK -->
+          <div class="card sketch-box calendar-panel">
+            <div class="cal-mode-bar">
+              <button type="button" class="cal-mode-btn active" data-cal-mode="day">Day</button>
+              <button type="button" class="cal-mode-btn" data-cal-mode="month">Month</button>
+              <button type="button" class="cal-mode-btn" data-cal-mode="year">Year</button>
+              <button type="button" id="calTodayBtn" class="cal-today-btn">Today</button>
+            </div>
+
+            <div class="cal-nav-bar">
+              <button type="button" id="calPrevBtn" class="cal-arrow" title="Previous">‹</button>
+              <div class="cal-selects">
+                <select id="calMonthSelect" aria-label="Select month"></select>
+                <select id="calYearSelect" aria-label="Select year"></select>
+              </div>
+              <button type="button" id="calNextBtn" class="cal-arrow" title="Next">›</button>
+            </div>
+
+            <div id="calDaysView">
+              <div class="cal-weekdays">
+                <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+              </div>
+              <div id="calDaysGrid" class="cal-days-grid"></div>
+            </div>
+
+            <div id="calYearGrid" class="cal-year-grid hidden"></div>
+
+            <div class="cal-legend">
+              <span><i class="dot-legend"></i> Has posted spending</span>
+              <span class="muted">Click any date!</span>
+            </div>
+
+            <div class="flip-clock-wrap">
+              <div class="flip-tile">
+                <span id="clockHour">00</span>
+                <small id="clockAmPm">AM</small>
+              </div>
+              <div class="flip-tile">
+                <span id="clockMin">00</span>
+                <small id="clockDayName">FRI</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- CENTER BOX: CLICKED DATE / MONTH / YEAR SPENDING SUMMARY -->
+          <div class="card sketch-box cal-summary-card">
+            <div class="card-head">
+              <div>
+                <div class="summary-kicker" id="calSummaryKicker">DAILY SPENDING SUMMARY</div>
+                <h3 id="calSummaryTitle" class="hand-font">Select a date</h3>
+              </div>
+              <div class="summary-total-pill">
+                <div class="summary-total-label">Total Spent</div>
+                <div id="calSummaryTotal" class="summary-total-val">₱ 0.00</div>
+              </div>
+            </div>
+
+            <div id="calSummaryMeta" class="summary-meta-bar">0 posted voucher(s)</div>
+
+            <div class="summary-section">
+              <h4 class="subhead">By Category</h4>
+              <div id="calSummaryCats" class="cat-bars"></div>
+            </div>
+
+            <div class="summary-section">
+              <h4 class="subhead">Posted Spendings in Period</h4>
+              <div id="calSummaryVouchers" class="cal-voucher-list"></div>
+            </div>
+          </div>
+
+          <!-- RIGHT BOX: FIGMA DOUBLE-FRAMED MASCOT + HAND-DRAWN SPEECH BUBBLE -->
+          <div class="card sketch-box mascot-outer-card">
+            <div class="mascot-inner-frame-wrap">
+              <div class="mascot-frame-overlay" aria-hidden="true"></div>
+              <div class="speech-bubble-wrap">
+                <svg class="speech-bubble-svg" viewBox="0 0 240 120" aria-hidden="true">
+                  <path d="M 32 10 L 208 10 Q 228 10 228 30 L 228 74 Q 228 94 208 94 L 74 94 L 46 112 L 54 94 L 32 94 Q 14 94 14 74 L 14 30 Q 14 10 32 10 Z"
+                        fill="#ffffff" stroke="#1f1b1a" stroke-width="3.4" stroke-linejoin="round" filter="url(#sketchy-edge)"/>
+                </svg>
+                <div id="mascotQuote" class="speech-bubble-text note-font">
+                  Every little peso tracked counts! ♡
+                </div>
+              </div>
+              <button type="button" id="mascotClickArea" class="mascot-stage" title="Tap for a quote!">
+                <img id="dashMascotImg" src="/assets/cats/cat-nerd.png" alt="Your Character" class="dash-mascot-img">
+              </button>
+            </div>
+            <div class="mascot-name-tag note-font" id="mascotNameTag">Nerd Cat · tap for quote ✦</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card sketch-box">
+            <div class="card-head">
+              <h3 class="hand-font">Your Wallets</h3>
+              <button class="btn btn-sm btn-secondary" onclick="switchView('wallets')">Manage</button>
+            </div>
+            <div id="dashWallets" class="wallet-list"></div>
+          </div>
+          <div class="card sketch-box">
+            <div class="card-head">
+              <h3 class="hand-font">Recent Expense Vouchers</h3>
+              <button class="btn btn-sm btn-primary" onclick="switchView('vouchers')">+ New Expense</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Voucher</th><th>Merchant</th><th>Wallet</th><th>Logged By</th><th>Status</th><th class="num">Total</th></tr>
+                </thead>
+                <tbody id="dashVouchersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. GLOBAL SEARCH & DATE FINDER -->
+      <section id="view-search" class="view-section hidden">
+        <div class="card sketch-box">
+          <div class="card-head">
+            <h3 class="hand-font">Search Spendings &amp; Find Exact Dates</h3>
+            <span class="muted">Find what days you visited a place, bought an item, or used a wallet ♡</span>
+          </div>
+          <form id="globalSearchForm" class="stack-md">
+            <div class="form-grid-4">
+              <div class="field" style="grid-column: span 2;">
+                <label>Keyword (Merchant, Item, Category, Wallet, or Notes)</label>
+                <input id="gsQuery" type="search" placeholder="e.g. Jollibee, Coffee, Printing, Kudose, Adobo...">
+              </div>
+              <div class="field">
+                <label>Wallet Filter</label>
+                <select id="gsWallet"><option value="">All Wallets</option></select>
+              </div>
+              <div class="field">
+                <label>Category Filter</label>
+                <select id="gsCategory"><option value="">All Categories</option></select>
+              </div>
+            </div>
+            <div class="form-grid-4">
+              <div class="field">
+                <label>Status</label>
+                <select id="gsStatus">
+                  <option value="">All (Posted &amp; Draft)</option>
+                  <option value="POSTED">POSTED Only</option>
+                  <option value="DRAFT">DRAFT Only</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>From Date (Optional)</label>
+                <input id="gsFrom" type="date">
+              </div>
+              <div class="field">
+                <label>To Date (Optional)</label>
+                <input id="gsTo" type="date">
+              </div>
+              <div class="field align-end" style="gap:8px;flex-direction:row;">
+                <button type="submit" class="btn btn-primary" style="flex:1;">Search</button>
+                <button type="button" id="gsClearBtn" class="btn btn-secondary">Clear</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="card sketch-box">
+          <div class="card-head">
+            <div>
+              <h3 class="hand-font" id="gsSummaryHeading">Search Results</h3>
+              <p class="muted" id="gsSummarySub">Enter a keyword like "Jollibee" or pick filters above.</p>
+            </div>
+            <div class="summary-total-pill">
+              <div class="summary-total-label">Matched Posted Total</div>
+              <div id="gsTotalSpent" class="summary-total-val">₱ 0.00</div>
+            </div>
+          </div>
+
+          <div id="gsDatesSection" class="hidden" style="margin-bottom:14px;">
+            <h4 class="subhead">Exact Dates Found (Click a Date to Open on Calendar)</h4>
+            <div id="gsDatePills" class="date-pills-wrap"></div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th><th>Voucher</th><th>Merchant</th><th>Items Purchased</th>
+                  <th>Wallet</th><th>Logged By</th><th>Status</th><th class="num">Total</th>
+                </tr>
+              </thead>
+              <tbody id="gsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. EXPENSE VOUCHERS -->
+      <section id="view-vouchers" class="view-section hidden">
+        <div class="card sketch-box">
+          <div class="card-head">
+            <h3 id="voucherFormTitle" class="hand-font">Record New Expense Voucher</h3>
+            <div class="filter-row">
+              <span class="muted">Multi-item ACID transaction with wallet row locking</span>
+              <button type="button" id="cancelDraftEditBtn" class="btn btn-sm btn-ghost hidden">Cancel Edit</button>
+            </div>
+          </div>
+          <form id="voucherForm" class="stack-md">
+            <input type="hidden" id="vEditId">
+            <div class="form-grid-4">
+              <div class="field">
+                <label>Wallet</label>
+                <select id="vWallet" required></select>
+              </div>
+              <div class="field">
+                <label>Merchant / Payee</label>
+                <input id="vMerchant" type="text" placeholder="e.g. Jollibee, National Book Store" required>
+              </div>
+              <div class="field">
+                <label>Expense Date</label>
+                <input id="vDate" type="date" required>
+              </div>
+              <div class="field">
+                <label>Notes (Optional)</label>
+                <input id="vNotes" type="text" placeholder="e.g. Group project lunch">
+              </div>
+            </div>
+
+            <div class="items-box">
+              <div class="items-head">
+                <strong>Line Items</strong>
+                <button type="button" id="addLineBtn" class="btn btn-sm btn-secondary">+ Add Item</button>
+              </div>
+              <div id="voucherItemsContainer" class="stack-sm"></div>
+              <div class="items-total-row">
+                <span>Computed Voucher Total:</span>
+                <strong id="vComputedTotal">₱ 0.00</strong>
+              </div>
+            </div>
+
+            <details class="demo-box">
+              <summary>Transaction Testing Options (Rollback Demo — TC-06)</summary>
+              <label class="checkbox-row">
+                <input type="checkbox" id="vSimulateFail">
+                <span>Simulate a mid-transaction failure after inserting header &amp; items (verifies atomic ROLLBACK leaves wallet &amp; tables unchanged)</span>
+              </label>
+            </details>
+
+            <div class="action-row">
+              <button type="button" id="saveDraftBtn" class="btn btn-secondary">Save as Draft</button>
+              <button type="submit" class="btn btn-primary">Post Expense (Deduct Wallet)</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card sketch-box">
+          <div class="card-head">
+            <h3 class="hand-font">Expense Vouchers</h3>
+            <div class="filter-row">
+              <input id="vSearch" type="search" placeholder="Search voucher or merchant...">
+              <select id="vStatusFilter">
+                <option value="">All Statuses</option>
+                <option value="POSTED">POSTED</option>
+                <option value="DRAFT">DRAFT</option>
+              </select>
+              <button id="vFilterBtn" class="btn btn-sm btn-secondary">Filter</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Voucher No</th><th>Date</th><th>Merchant</th><th>Wallet</th>
+                  <th>Items</th><th>By</th><th>Status</th><th class="num">Total</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="vouchersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. WALLETS -->
+      <section id="view-wallets" class="view-section hidden">
+        <div class="two-col-asym">
+          <div class="stack-md">
+            <div class="card sketch-box owner-only" id="walletFormCard">
+              <div class="card-head">
+                <h3 id="walletFormTitle" class="hand-font">Add New Wallet</h3>
+                <button type="button" id="walletResetBtn" class="btn btn-sm btn-ghost hidden">Cancel Edit</button>
+              </div>
+              <form id="walletForm" class="stack-sm">
+                <input type="hidden" id="wId">
+                <div class="field">
+                  <label>Wallet Code (Unique)</label>
+                  <input id="wCode" type="text" placeholder="e.g. WAL-MAYA" required>
+                </div>
+                <div class="field">
+                  <label>Wallet Name</label>
+                  <input id="wName" type="text" placeholder="e.g. Maya E-Wallet" required>
+                </div>
+                <div class="field">
+                  <label>Type</label>
+                  <select id="wType" required>
+                    <option value="CASH">CASH</option>
+                    <option value="E_WALLET">E_WALLET</option>
+                    <option value="BANK">BANK</option>
+                    <option value="SAVINGS">SAVINGS</option>
+                  </select>
+                </div>
+                <div class="field" id="wInitialBalGroup">
+                  <label>Opening Balance (₱)</label>
+                  <input id="wBalance" type="number" step="0.01" min="0" value="0.00" required>
+                </div>
+                <div class="field">
+                  <label>Low-Balance Alert Threshold (₱)</label>
+                  <input id="wThreshold" type="number" step="0.01" min="0" value="500.00" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" id="walletSubmitBtn">Save Wallet</button>
+              </form>
+            </div>
+
+            <div class="card sketch-box owner-only" id="walletTransferCard">
+              <div class="card-head">
+                <h3 class="hand-font">⇄ Transfer Between Wallets</h3>
+                <span class="pill pill-owner">ACID Lock</span>
+              </div>
+              <p class="muted" style="font-size:11.5px;margin:0 0 8px;">Move PHP between active wallets atomically (ordered row lock prevents deadlocks).</p>
+              <form id="walletTransferForm" class="stack-sm">
+                <div class="field">
+                  <label>From Wallet</label>
+                  <select id="trFromWallet" required></select>
+                </div>
+                <div class="field">
+                  <label>To Wallet</label>
+                  <select id="trToWallet" required></select>
+                </div>
+                <div class="field">
+                  <label>Amount (₱)</label>
+                  <input id="trAmount" type="number" step="0.01" min="0.01" placeholder="e.g. 500.00" required>
+                </div>
+                <div class="field">
+                  <label>Note (Optional)</label>
+                  <input id="trNotes" type="text" placeholder="e.g. ATM withdrawal to Cash">
+                </div>
+                <button type="submit" class="btn btn-secondary btn-block">⇄ Transfer Funds</button>
+              </form>
+            </div>
+
+            <div class="card sketch-box member-only" id="walletRequestFormCard">
+              <div class="card-head">
+                <h3 class="hand-font">Request New Wallet</h3>
+                <span class="pill pill-member">Admin Approval</span>
+              </div>
+              <p class="muted" style="font-size:12px;margin:0 0 10px;">Submit wallet details for the Account Owner (<code>OWNER</code>) to review and approve.</p>
+              <form id="walletRequestForm" class="stack-sm">
+                <div class="field">
+                  <label>Proposed Wallet Code</label>
+                  <input id="wrCode" type="text" placeholder="e.g. WAL-MAYA" required>
+                </div>
+                <div class="field">
+                  <label>Wallet Name</label>
+                  <input id="wrName" type="text" placeholder="e.g. Maya Allowance" required>
+                </div>
+                <div class="field">
+                  <label>Type</label>
+                  <select id="wrType" required>
+                    <option value="CASH">CASH</option>
+                    <option value="E_WALLET">E_WALLET</option>
+                    <option value="BANK">BANK</option>
+                    <option value="SAVINGS">SAVINGS</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Requested Opening Balance (₱)</label>
+                  <input id="wrBalance" type="number" step="0.01" min="0" value="0.00" required>
+                </div>
+                <div class="field">
+                  <label>Low-Balance Alert Threshold (₱)</label>
+                  <input id="wrThreshold" type="number" step="0.01" min="0" value="500.00" required>
+                </div>
+                <div class="field">
+                  <label>Reason / Purpose</label>
+                  <input id="wrReason" type="text" placeholder="e.g. Group project petty cash" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Submit Request to Admin</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="stack-md">
+            <div class="card sketch-box">
+              <div class="card-head">
+                <h3 class="hand-font">Wallets &amp; Balances</h3>
+                <div class="filter-row">
+                  <input id="wSearch" type="search" placeholder="Search code or name...">
+                  <label class="checkbox-row compact">
+                    <input type="checkbox" id="wShowInactive"> Show inactive
+                  </label>
+                  <button id="wSearchBtn" class="btn btn-sm btn-secondary">Search</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Code</th><th>Wallet Name</th><th>Type</th><th>Created By</th>
+                      <th class="num">Balance</th><th class="num">Threshold</th><th>Status</th><th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="walletsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card sketch-box" id="walletRequestsCard">
+              <div class="card-head">
+                <h3 class="hand-font" id="walletRequestsTitle">Wallet Approval Requests</h3>
+                <span id="pendingReqBadge" class="pill pill-muted">0 pending</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Requested By</th><th>Code</th><th>Wallet</th><th class="num">Opening</th>
+                      <th>Reason</th><th>Status</th><th>Review / Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="walletRequestsBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="topupCard" class="card sketch-box hidden owner-only">
+              <div class="card-head">
+                <h3 class="hand-font">Add Funds (Wallet Top-Up) — <span id="topupWalletLabel"></span></h3>
+                <button type="button" class="btn btn-sm btn-ghost" onclick="closeTopup()">Close</button>
+              </div>
+              <form id="topupForm" class="form-grid-4">
+                <input type="hidden" id="topupWalletId">
+                <div class="field">
+                  <label>Source (Allowance / Salary / Transfer)</label>
+                  <input id="topupSource" type="text" placeholder="e.g. Weekly Allowance" required>
+                </div>
+                <div class="field">
+                  <label>Amount (₱)</label>
+                  <input id="topupAmount" type="number" step="0.01" min="0.01" required>
+                </div>
+                <div class="field">
+                  <label>Date</label>
+                  <input id="topupDate" type="date" required>
+                </div>
+                <div class="field align-end">
+                  <button type="submit" class="btn btn-primary btn-block">Post Top-Up</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card sketch-box">
+              <div class="card-head">
+                <h3 class="hand-font">Recent Wallet Top-Ups</h3>
+                <span class="muted">Shows who deposited funds into each wallet</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Date</th><th>Wallet</th><th>Source</th><th>Added By</th><th class="num">Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="walletTopupsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CATEGORIES -->
+      <section id="view-categories" class="view-section hidden">
+        <div class="two-col-asym">
+          <div class="card sketch-box owner-only">
+            <div class="card-head">
+              <h3 id="catFormTitle" class="hand-font">Add Category</h3>
+              <button type="button" id="catResetBtn" class="btn btn-sm btn-ghost hidden">Cancel Edit</button>
+            </div>
+            <form id="catForm" class="stack-sm">
+              <input type="hidden" id="cId">
+              <div class="field">
+                <label>Category Code (Unique)</label>
+                <input id="cCode" type="text" placeholder="e.g. CAT-COFFEE" required>
+              </div>
+              <div class="field">
+                <label>Category Name</label>
+                <input id="cName" type="text" placeholder="e.g. Coffee &amp; Snacks" required>
+              </div>
+              <div class="field">
+                <label>Monthly Budget Cap (₱)</label>
+                <input id="cBudget" type="number" step="0.01" min="0" value="1000.00" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Save Category</button>
+            </form>
+          </div>
+          <div class="card sketch-box">
+            <div class="card-head">
+              <h3 class="hand-font">Spending Categories &amp; Monthly Budgets</h3>
+              <div class="filter-row">
+                <input id="cSearch" type="search" placeholder="Search categories...">
+                <label class="checkbox-row compact">
+                  <input type="checkbox" id="cShowInactive"> Show inactive
+                </label>
+                <button id="cSearchBtn" class="btn btn-sm btn-secondary">Search</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Code</th><th>Category Name</th><th class="num">Monthly Budget</th><th style="min-width:190px;">Budget Usage</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="categoriesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. REPORTS (OWNER ONLY) -->
+      <section id="view-reports" class="view-section hidden">
+        <div class="card sketch-box">
+          <div class="card-head">
+            <h3 class="hand-font">Report Filters</h3>
+            <div class="filter-row">
+              <label>From <input id="repFrom" type="date"></label>
+              <label>To <input id="repTo" type="date"></label>
+              <select id="repWallet"><option value="">All Wallets</option></select>
+              <select id="repCategory"><option value="">All Categories</option></select>
+              <button id="runReportsBtn" class="btn btn-primary">Generate Reports</button>
+            </div>
+          </div>
+          <div class="tabs-bar">
+            <button class="tab-btn active" data-report="detailed">1. Detailed Expense Report</button>
+            <button class="tab-btn" data-report="summary">2. Summary Report (Excludes Drafts)</button>
+            <button class="tab-btn" data-report="exceptions">3. Exception Report (Alerts)</button>
+          </div>
+        </div>
+
+        <div id="report-detailed" class="card sketch-box report-pane">
+          <div class="card-head">
+            <h3 class="hand-font">Detailed Posted Expenses</h3>
+            <div class="filter-row">
+              <strong id="repDetailedTotal">Total: ₱ 0.00</strong>
+              <button type="button" id="exportDetailedCsvBtn" class="btn btn-sm btn-secondary">⬇ Download CSV</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Date</th><th>Voucher</th><th>Merchant</th><th>Wallet</th><th>Category</th><th>Item</th><th>Logged By</th><th class="num">Qty</th><th class="num">Unit Price</th><th class="num">Line Total</th></tr>
+              </thead>
+              <tbody id="repDetailedBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="report-summary" class="card sketch-box report-pane hidden">
+          <div class="card-head">
+            <h3 class="hand-font">Summary Report (Grouped Totals — Posted Only)</h3>
+            <div class="filter-row">
+              <div id="repSummaryMeta" class="muted"></div>
+              <button type="button" id="exportSummaryCsvBtn" class="btn btn-sm btn-secondary">⬇ Download CSV</button>
+            </div>
+          </div>
+          <h4 class="subhead">Spending by Category</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Category</th><th class="num">Vouchers</th><th class="num">Items</th><th class="num">Monthly Budget</th><th class="num">Total Spent</th><th class="num">Remaining</th><th style="min-width:170px;">Budget Progress</th></tr>
+              </thead>
+              <tbody id="repSummaryCatBody"></tbody>
+            </table>
+          </div>
+          <h4 class="subhead">Spending by Wallet</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Wallet</th><th>Type</th><th class="num">Posted Vouchers</th><th class="num">Total Spent</th><th class="num">Current Balance</th></tr>
+              </thead>
+              <tbody id="repSummaryWalBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="report-exceptions" class="card sketch-box report-pane hidden">
+          <div class="card-head">
+            <h3 class="hand-font">Exception Report — Conditions Requiring Attention</h3>
+            <div class="filter-row">
+              <span class="muted">Low-balance wallets (≤ threshold) &amp; over-budget categories</span>
+              <button type="button" id="exportExceptionsCsvBtn" class="btn btn-sm btn-secondary">⬇ Download CSV</button>
+            </div>
+          </div>
+          <h4 class="subhead">Low-Balance Wallets (Balance ≤ Threshold)</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Code</th><th>Wallet</th><th>Type</th><th class="num">Balance</th><th class="num">Threshold</th><th class="num">Shortfall</th></tr>
+              </thead>
+              <tbody id="repExcWalBody"></tbody>
+            </table>
+          </div>
+          <h4 class="subhead">Categories At or Over Monthly Budget</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Code</th><th>Category</th><th class="num">Monthly Budget</th><th class="num">Posted Spent</th><th class="num">Over By</th></tr>
+              </thead>
+              <tbody id="repExcCatBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. ACCOUNTS & USERS (OWNER ONLY) -->
+      <section id="view-users" class="view-section hidden">
+        <div class="two-col-asym">
+          <div class="card sketch-box">
+            <div class="card-head">
+              <h3 class="hand-font">Create Account</h3>
+            </div>
+            <form id="userForm" class="stack-sm">
+              <div class="field">
+                <label>Username</label>
+                <input id="uUsername" type="text" placeholder="e.g. roommate_alex" required>
+              </div>
+              <div class="field">
+                <label>Full Name</label>
+                <input id="uFullName" type="text" placeholder="e.g. Alex Santos" required>
+              </div>
+              <div class="field">
+                <label>Password (min 6 chars)</label>
+                <input id="uPassword" type="password" minlength="6" required>
+              </div>
+              <div class="field">
+                <label>Role</label>
+                <select id="uRole">
+                  <option value="MEMBER">MEMBER (Family Member — Own Spendings)</option>
+                  <option value="OWNER">OWNER (Mom / Account Administrator)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Default Character</label>
+                <select id="uAvatar">
+                  <option value="nerd">Nerd Cat (Sunny Yellow)</option>
+                  <option value="pizza">Pizza Cat (Pepperoni Red &amp; Crust)</option>
+                  <option value="suncat">Sun Cat (Tangerine Sunshine)</option>
+                  <option value="ghost">Ghost Cat (Pastel Lavender)</option>
+                  <option value="eepy">Eepy Cat (Sleepy Sky Blue)</option>
+                  <option value="dum">Dum Cat (Aqua &amp; Sticky-Note)</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+            </form>
+          </div>
+          <div class="card sketch-box">
+            <div class="card-head">
+              <h3 class="hand-font">Registered Accounts (<code>users</code> + <code>accounts</code>)</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Profile</th><th>Username</th><th>Role</th><th>Status</th><th>On Login</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="usersTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. AUDIT LOG (OWNER ONLY) -->
+      <section id="view-audit" class="view-section hidden">
+        <div class="card sketch-box">
+          <div class="card-head">
+            <h3 class="hand-font">Security &amp; Activity Audit Trail (Append-Only)</h3>
+            <div class="filter-row">
+              <select id="auditFilter">
+                <option value="">All Action Types</option>
+                <option value="POST_EXPENSE">POST_EXPENSE</option>
+                <option value="CREATE_DRAFT">CREATE_DRAFT</option>
+                <option value="UPDATE_DRAFT">UPDATE_DRAFT</option>
+                <option value="DELETE_DRAFT">DELETE_DRAFT</option>
+                <option value="WALLET_TOPUP">WALLET_TOPUP</option>
+                <option value="WALLET_TRANSFER">WALLET_TRANSFER</option>
+                <option value="CREATE_WALLET">CREATE_WALLET</option>
+                <option value="UPDATE_WALLET">UPDATE_WALLET</option>
+                <option value="REQUEST_WALLET">REQUEST_WALLET</option>
+                <option value="APPROVE_WALLET_REQUEST">APPROVE_WALLET_REQUEST</option>
+                <option value="REJECT_WALLET_REQUEST">REJECT_WALLET_REQUEST</option>
+                <option value="CREATE_CATEGORY">CREATE_CATEGORY</option>
+                <option value="UPDATE_CATEGORY">UPDATE_CATEGORY</option>
+                <option value="CREATE_USER">CREATE_USER</option>
+                <option value="UPDATE_USER">UPDATE_USER</option>
+                <option value="DEACTIVATE_USER">DEACTIVATE_USER</option>
+                <option value="DELETE_ACCOUNT">DELETE_ACCOUNT</option>
+                <option value="UPDATE_PROFILE">UPDATE_PROFILE</option>
+                <option value="UPLOAD_AVATAR">UPLOAD_AVATAR</option>
+                <option value="ACCESS_DENIED">ACCESS_DENIED</option>
+                <option value="LOGIN_SUCCESS">LOGIN_SUCCESS</option>
+                <option value="LOGIN_FAILED">LOGIN_FAILED</option>
+                <option value="LOGIN_BLOCKED">LOGIN_BLOCKED</option>
+                <option value="LOGOUT">LOGOUT</option>
+              </select>
+              <button id="auditRefreshBtn" class="btn btn-sm btn-secondary">Refresh</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>Timestamp</th><th>Logged By (User)</th><th>Role</th><th>Action</th><th>Entity</th><th>Details</th></tr>
+              </thead>
+              <tbody id="auditTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

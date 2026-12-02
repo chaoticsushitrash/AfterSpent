@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 210" width="180" height="210" fill="none">
+  <ellipse cx="90" cy="192" rx="48" ry="9" fill="#FCE2E9"/>
+  <!-- Cozy floppy-eared white beagle puppy + tiny yellow bird (Peanuts/Snoopy-inspired) -->
+  <!-- Puppy snout & head -->
+  <path d="M64 62 C64 38 104 34 114 54 C122 68 134 74 134 88 C134 106 112 114 90 112 C64 110 54 96 56 78 C57 68 60 64 64 62 Z"
+        fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Cute floppy dark-espresso ear -->
+  <path d="M66 64 C48 68 42 92 49 112 C54 122 68 118 71 102 C73 90 74 74 66 64 Z"
+        fill="#3D2E32" stroke="#3D2E32" stroke-width="2.2"/>
+  <!-- Button nose at tip of snout -->
+  <ellipse cx="131" cy="83" rx="7" ry="5.5" fill="#3D2E32"/>
+  <!-- Happy gentle eye & smile -->
+  <circle cx="92" cy="72" r="3.4" fill="#3D2E32"/>
+  <path d="M98 95 C106 100 115 99 120 94" stroke="#3D2E32" stroke-width="2.2" stroke-linecap="round"/>
+  <ellipse cx="98" cy="84" rx="6.5" ry="3.8" fill="#FFD6E0"/>
+  <!-- Body -->
+  <path d="M68 112 C58 136 58 164 68 182 L114 182 C122 162 118 136 108 112 Z"
+        fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Cute pastel-pink scarf/collar -->
+  <path d="M66 114 C78 122 98 122 110 114 L112 124 C98 132 78 132 64 124 Z"
+        fill="#FFB7C5" stroke="#3D2E32" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M98 124 L112 142 L102 146 L92 128 Z" fill="#F4C2C2" stroke="#3D2E32" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Little paws -->
+  <ellipse cx="70" cy="184" rx="14" ry="7.5" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.5"/>
+  <ellipse cx="110" cy="184" rx="14" ry="7.5" fill="#FFFFFF" stroke="#3D2E32" stroke-width="2.5"/>
+  <!-- Tiny cheerful yellow bird buddy perched near head -->
+  <circle cx="144" cy="48" r="10" fill="#FFE79A" stroke="#3D2E32" stroke-width="2.1"/>
+  <path d="M153 46 L162 49 L153 52 Z" fill="#FFE79A" stroke="#3D2E32" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M139 38 L142 32 M144 38 L148 33" stroke="#3D2E32" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="147" cy="46" r="1.8" fill="#3D2E32"/>
+  <path d="M142 58 L140 65 M147 58 L149 65" stroke="#3D2E32" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
