@@ -10,13 +10,13 @@
 
 -- 1. Users (PBKDF2WithHmacSHA256, 120,000 iterations, random 16-byte salt)
 INSERT INTO users (username, full_name, password_hash, role, is_active) VALUES
-  ('owner',  'Jordan Reyes (Owner)',    'pbkdf2_sha256$120000$59psRBrHPE4LxgoOMP+OjQ==$LSEzi+rmybG+TfzPUp+H9VKRfcWYTMbfbUnza1IpUsA=', 'OWNER',  TRUE),
-  ('member', 'Sam Villanueva (Member)', 'pbkdf2_sha256$120000$sb05k5fBbyPS/8feLyRZ8Q==$FDOlfST/qXoNO2diSCdRj/K4x25FXo1LsUsqpOpUBO0=', 'MEMBER', TRUE);
+  ('owner',  'Jam E. Jeep',   'pbkdf2_sha256$120000$59psRBrHPE4LxgoOMP+OjQ==$LSEzi+rmybG+TfzPUp+H9VKRfcWYTMbfbUnza1IpUsA=', 'OWNER',  TRUE),
+  ('member', 'Wayne E. Bike', 'pbkdf2_sha256$120000$sb05k5fBbyPS/8feLyRZ8Q==$FDOlfST/qXoNO2diSCdRj/K4x25FXo1LsUsqpOpUBO0=', 'MEMBER', TRUE);
 
 -- 2. Saved Login Accounts / Netflix-Style Character Profiles
 INSERT INTO accounts (user_id, display_name, avatar_key, show_on_login, account_status) VALUES
-  (1, 'Jordan (Owner)', 'nerd',   TRUE, 'ACTIVE'),
-  (2, 'Sam (Member)',   'eepy',   TRUE, 'ACTIVE');
+  (1, 'Jam E. Jeep',   'nerd',   TRUE, 'ACTIVE'),
+  (2, 'Wayne E. Bike', 'eepy',   TRUE, 'ACTIVE');
 
 -- 3. Wallets (PHP currency; includes one wallet below threshold to demonstrate Exception Report)
 INSERT INTO wallets (wallet_code, wallet_name, wallet_type, balance, low_balance_threshold, is_active, created_by) VALUES

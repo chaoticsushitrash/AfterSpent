@@ -2020,6 +2020,13 @@ public final class FinanceService {
                     ps.setBoolean(4, showOnLogin);
                     ps.executeUpdate();
                 }
+                if (body.containsKey("displayName") && JsonUtil.str(body, "displayName") != null && !JsonUtil.str(body, "displayName").isEmpty()) {
+                    try (PreparedStatement ps = conn.prepareStatement("UPDATE users SET full_name = ? WHERE user_id = ?")) {
+                        ps.setString(1, displayName);
+                        ps.setInt(2, actor.userId());
+                        ps.executeUpdate();
+                    }
+                }
                 auth.recordAudit(conn, actor.userId(), "UPDATE_PROFILE", "accounts", actor.userId(),
                         "Updated profile for '" + actor.username() + "' (character=" + avatarKey + ", showOnLogin=" + showOnLogin + ")");
                 conn.commit();
