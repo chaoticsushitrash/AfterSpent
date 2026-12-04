@@ -175,18 +175,18 @@ body {
 }
 .login-shell::before {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: -2;
   background-image: url('/assets/figma/login-bg-cats.jpg');
   background-size: cover;
-  background-position: center center;
+  background-position: center top;
   background-repeat: no-repeat;
   pointer-events: none;
 }
 .login-shell::after {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: -1;
   background: linear-gradient(
