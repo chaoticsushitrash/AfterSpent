@@ -182,16 +182,16 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-bottom: 6px;
+  gap: 10px;
+  margin-bottom: -6px;
 }
 .login-logo-cat {
-  height: 76px;
+  height: 92px;
   width: auto;
   object-fit: contain;
 }
 .login-logo-wordmark {
-  height: 70px;
+  height: 122px;
   width: auto;
   object-fit: contain;
 }
