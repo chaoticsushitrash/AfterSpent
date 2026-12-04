@@ -26,55 +26,55 @@ const CHARACTERS = {
     src: '/assets/cats/cat-nerd.png',
     label: 'Nerd Cat',
     quotes: [
-      'Every little peso tracked counts! ♡',
-      'A+ energy: small mindful choices add up every day ✦',
-      'Check your low-balance alerts before heading out!',
-      'Click any day on the calendar to check your spendings!'
+      'erm ackshually 🤓☝️ logging every peso is peak smart-cat behavior meow',
+      'no cap bestie, small savings lowkey add up fr fr ✦',
+      'did u check ur low-balance alerts or are we winging it today?? 🐾',
+      'tap any calendar day to see where ur allowance vanished lol ♡'
     ]
   },
   pizza: {
     src: '/assets/cats/cat-pizza.png',
     label: 'Pizza Cat',
     quotes: [
-      'Save a slice of your budget before ordering extra cheese! 🍕♡',
-      'Every receipt logged keeps your wallets happy and tidy ✦',
-      'Try searching "Jollibee" or food dates in Search & Filter!'
+      "bestie u can't keep saying 'deserve ko to' for extra cheese 😭🍕",
+      'girl dinner? boy dinner? log the receipt either way meow ✦',
+      'search "Jollibee" in Search & Filter to see the damage fr 🐾'
     ]
   },
   suncat: {
     src: '/assets/cats/cat-sun.png',
     label: 'Sun Cat',
     quotes: [
-      'Bright days start with a clear PHP wallet balance! ☀️♡',
-      'Saving even ₱50 today is already a sunny little win ✦',
-      'Click Year on the calendar to view all 12 months at once!'
+      "rise & shine bestie, let's secure the bag (and not spend it all) ☀️♡",
+      'saving ₱50 today is literally such a slay, purr ✦',
+      'tap Year on the calendar to witness ur whole 2026 lore 🐾'
     ]
   },
   ghost: {
     src: '/assets/cats/cat-ghost.png',
     label: 'Ghost Cat',
     quotes: [
-      "Boo! Friendly reminder not to ghost your receipts today 👻♡",
-      'Drafts stay out of posted totals until you confirm — no surprises!',
-      'Check Exception Report anytime to catch low balances early ✦'
+      "boo! stop ghosting ur receipts or I'm haunting ur GCash 👻♡",
+      "delulu shopping lists stay safe in Drafts so totals don't cry lol ✦",
+      'ur wallet almost turned into a ghost too—check alerts bestie 🐾'
     ]
   },
   eepy: {
     src: '/assets/cats/cat-eepy.png',
     label: 'Eepy Cat',
     quotes: [
-      'So eepy... zZz... but never too sleepy to log a receipt ☁️♡',
-      'Rest easy knowing your PHP wallets are neatly balanced ✦',
-      'Slow down, save a little, nap a lot ✿'
+      'so eepy... zZz... log the receipt real quick then we nap fr ☁️♡',
+      'just a sleepy lil guy guarding ur pesos while u snooze meow ✦',
+      'no-spend day = elite nap energy, trust me bro ✿'
     ]
   },
   dum: {
     src: '/assets/cats/cat-dum.png',
     label: 'Dum Cat',
     quotes: [
-      'No thoughts, just sticky notes and tracked pesos! ♡',
-      'Even silly treat purchases deserve a spot in your diary ✦',
-      'Click any highlighted calendar dot to review that day!'
+      'head empty, 0 braincells, just sticky note & tracked pesos meow ♡',
+      'wait where did my ₱500 go?? oh right iced coffee again 😭🐾',
+      'little treat culture got me in a chokehold fr... log it anyway ✦'
     ]
   }
 };
